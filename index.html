@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Casilla 50</title>
+<meta name="claude:search" content="Juego de mesa digital para dos adultos en pareja: tablero de 50 casillas con dado, fichas y cartas de pruebas, suerte, escenas de cine y posturas. Tono erótico, fondo burdeos oscuro, pensado para el móvil. Se parece a un juego de la oca picante con prendas y premio final.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14070c">
+<link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Casilla 50"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500;1,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: boudoir noir. Burdeos casi negro, marfil rosado, oro apagado. El 50 gigante es el héroe; el tablero usa las gemas del tablero físico. */
+:root{--bg:#14070c;--panel:#231019;--panel2:#2f1621;--line:rgba(246,214,190,.16);--ink:#f6e6dc;--muted:#b79c94;--accent:#e5405c;--gold:#d9a441;
+--prueba:#2e62c9;--suerte:#23956a;--cine:#0c0a0b;--postura:#cf3636;--escalera:#efe4d2;--final:#7a4ccf;--him:#74c0ff;--her:#ff7a98;
+--display:"Bodoni Moda","Didot",Georgia,serif;--body:"Karla","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#3a1220 0%,var(--bg) 60%) var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent;min-height:100%}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lock" hidden><div class="lockbox"><h2 id="lkT">Casilla 50</h2><p id="lkS"></p><div class="lkd" id="lkD"></div>
+<div class="lkp" id="lkP"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Borrar">⌫</button></div>
+<button class="btn ghost sm" id="lkX" type="button" hidden>Cancelar</button><button class="lkf" id="lkF" type="button" hidden>¿Has olvidado el código?</button><p class="lkh" id="lkH" hidden>Para recuperarlo hay que borrar los datos del sitio en Ajustes › Safari › Avanzado › Datos de sitios web. Se pierde la partida guardada.</p></div></div>
+<script>try{if(localStorage.getItem('casilla50.pin'))document.getElementById('lock').hidden=false}catch(e){}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="him" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3.3"/><rect x="6.5" y="9.4" width="11" height="7" rx="3.4"/><rect x="8" y="14.6" width="3.5" height="8" rx="1.4"/><rect x="12.5" y="14.6" width="3.5" height="8" rx="1.4"/></symbol>
+<symbol id="her" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3.3"/><path d="M12 9.2c-2.1 0-3.6 1-4.1 3L5.4 22.2h13.2l-2.5-10c-.5-2-2-3-4.1-3z"/></symbol>
+</defs></svg>
+
+<main id="setup" class="wrap">
+<style>
+#setup{padding-top:calc(env(safe-area-inset-top) + 28px);padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{margin:6px 0 0;font-family:var(--display);font-style:italic;font-weight:500;line-height:.82;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.hero .ttl{font-size:34px;padding-bottom:18px}
+.hero .big{font-size:168px;font-weight:700;background:linear-gradient(180deg,#f3c871 0%,#c0583a 60%,#8e2438 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em;padding-right:6px}
+.hero p.lead{margin:14px 0 0;font-size:18px;max-width:34ch;color:#e9d3c8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 12px;font-family:var(--display);font-style:italic;font-weight:500;font-size:24px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text]{width:100%;background:#170a10;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+input[type=text]:focus-visible,.btn:focus-visible,.chip:focus-visible,.mode:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#1b0b10;border-color:var(--gold);font-weight:700}
+.mode{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
+.mode:has(input:checked){border-color:var(--gold);background:rgba(217,164,65,.08)}
+.mode input{margin-top:4px;accent-color:var(--gold)}
+.mode b{display:block}.mode span{color:var(--muted);font-size:14px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;cursor:pointer}
+.stepper strong{font-family:var(--display);font-size:32px;min-width:2ch;text-align:center}
+.fine{font-size:13px;color:var(--muted);margin:14px 2px 0}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;padding:14px 18px;font-size:17px;cursor:pointer;text-align:center}
+.btn small{display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:2px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#1b0b10}
+.btn.sm{padding:9px 14px;font-size:15px;border-radius:12px}
+.btn.big{padding:16px 22px;font-size:19px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.block{display:block;width:100%;margin-top:10px}
+</style>
+<header class="hero">
+<p class="eyebrow">Para dos · solo adultos</p>
+<h1><span class="ttl">Casilla</span><span class="big">50</span></h1>
+<p class="lead">El mejor sexo llega después de los 50. Cincuenta casillas, un dado y dos fichas para demostrarlo.</p>
+</header>
+
+<section class="card">
+<h2>Jugadores</h2>
+<div class="row2">
+<div><label class="f" for="n0">Él</label><input type="text" id="n0" value="Él" maxlength="14" autocomplete="off"></div>
+<div><label class="f" for="n1">Ella</label><input type="text" id="n1" value="Ella" maxlength="14" autocomplete="off"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Premio</h2>
+<p class="fine" style="margin:0 0 12px">Lo que el perdedor le debe al ganador.</p>
+<div class="chips" id="prizeChips"></div>
+<label class="f" for="prize">O escribe el vuestro</label>
+<input type="text" id="prize" value="Una cena romántica" maxlength="120" autocomplete="off">
+</section>
+
+<section class="card">
+<h2>Si alguien se corre</h2>
+<label class="mode"><input type="radio" name="mode" value="1" checked><div><b>Pierde quien se corra primero</b><span>Aunque no se haya llegado a la 50. Paga el premio y da placer al otro hasta que también termine.</span></div></label>
+<label class="mode"><input type="radio" name="mode" value="2"><div><b>Pausa y seguimos</b><span>Se interrumpe la partida hasta que se recupere y se sigue en el mismo punto.</span></div></label>
+</section>
+
+<section class="card">
+<h2>Prendas de partida</h2>
+<div class="stepper"><button type="button" id="cloMinus" aria-label="Una prenda menos">−</button><strong id="cloN">6</strong><button type="button" id="cloPlus" aria-label="Una prenda más">+</button></div>
+<p class="fine">Un par de calzado o de calcetines cuenta como una. Horquillas, anillos, relojes, pulseras y pañuelos no cuentan.<br>Preparad una bolsa o un cubo opaco: toda la ropa que se pierda se mezcla ahí y, al recuperar una prenda, se saca sin mirar.</p>
+</section>
+
+<button class="btn gold big block" id="startBtn" type="button" style="margin-top:22px">Empezar partida</button>
+<p class="fine">La partida se guarda solo en este teléfono. Cualquiera de los dos puede parar o pasar en cualquier momento.</p>
+</main>
+
+<div id="game" class="wrap" hidden>
+<style>
+#game{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:250px}
+.top .tr{display:flex;gap:8px}
+#lock{position:fixed;inset:0;z-index:1000;background:#14070c;display:flex;align-items:center;justify-content:center;padding:24px}
+#lock[hidden]{display:none}
+.lockbox{width:100%;max-width:320px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lockbox h2{margin:0;font-family:var(--display);font-style:italic;font-weight:500;font-size:34px}
+.lockbox p{margin:0;color:var(--muted);min-height:20px;font-size:14px}
+.lkd{display:flex;gap:14px;margin:6px 0 8px}.lkd i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}.lkd i.on{background:var(--gold)}
+.lkp{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}
+.lkp button{width:72px;height:72px;border-radius:50%;border:1.5px solid #ffffff2a;background:#ffffff10;color:var(--ink);font:600 26px var(--body)}
+.lkp button:active{background:#ffffff30}
+.lkf{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px}.lkh{font-size:12px!important}
+.shake{animation:shk .35s}@keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-family:var(--display);font-style:italic;font-size:26px;display:flex;align-items:baseline;gap:6px}
+.brand b{color:var(--gold);font-size:30px}
+#players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;transition:border-color .2s,box-shadow .2s}
+.pc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 30px rgba(217,164,65,.14)}
+.pname{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--tk);color:#14070c;display:grid;place-items:center;font-style:normal;flex:none}
+.dot svg{width:18px;height:18px;fill:currentColor}
+.pname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hearts{margin-left:auto;color:var(--accent);letter-spacing:1px;font-size:14px}
+.vinfo{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px}.vinfo summary{cursor:pointer;font-weight:600;color:var(--gold)}
+.adj{margin:4px 0 14px;padding:6px 14px 12px;border:1px solid var(--line);border-radius:16px}.adj small{display:block;margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.clo{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
+.clo .ctl{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.clo button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:17px;line-height:1}
+.clo strong{font-family:var(--display);font-size:22px;min-width:1.4ch;text-align:center}
+.sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.bd{display:inline-block;font:inherit;font-size:11.5px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 8px;margin:6px 4px 0 0}
+button.bd{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:16px 2px 10px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;background:var(--c);margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.25)}
+.board{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px;background:linear-gradient(160deg,#2b121d,#1c0b13);border:1px solid var(--line);border-radius:22px}
+.start{grid-column:1/-1;height:44px;border-radius:14px;border:1px dashed rgba(217,164,65,.55);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;color:var(--gold);letter-spacing:.06em}
+.cell{aspect-ratio:1;border-radius:16px;background:var(--c);position:relative;display:grid;place-items:center;font-family:var(--display);font-weight:500;font-size:21px;color:#fff;box-shadow:inset 0 -6px 12px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.18)}
+.cell.cine{border:1px solid rgba(217,164,65,.6)}
+.cell.escalera{color:#2a1219}
+.cell .num{position:absolute;top:4px;left:7px;font-size:12px;line-height:1;opacity:.95}
+.cell .pic{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:32px;height:32px;opacity:.85;pointer-events:none}
+.cell.cine .pic{width:42px;height:42px;opacity:1}
+.cell.escalera .pic{width:36px;height:36px;opacity:1}
+.cell.final{font-size:26px}.cell.final .num{position:static;font-size:26px}
+.tok{position:absolute;z-index:3;width:36px;height:36px;border-radius:50%;background:var(--tk);border:2.5px solid #fff;color:#14070c;display:grid;place-items:center;transform:translate(-50%,-50%);transition:left .24s ease,top .24s ease;box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.tok svg{width:22px;height:22px;fill:currentColor}
+.tok.slow{transition:left 1s ease-in-out,top 1s ease-in-out}
+.lift{position:absolute;left:3px;bottom:2px;min-width:16px;height:15px;border-radius:8px;background:var(--lc);color:#14070c;font:700 10px/15px var(--body);text-align:center;padding:0 3px;left:auto;right:3px;top:3px;bottom:auto}
+.cell.lx{outline:3px solid var(--lc);outline-offset:-3px}
+</style>
+<div class="top"><div class="brand">Casilla <b>50</b></div><div class="tr"><button class="btn ghost sm" id="lockBtn" type="button" aria-label="Bloquear" hidden>🔒</button><button class="btn ghost sm" id="menuBtn" type="button">Menú</button></div></div>
+<section id="players" aria-label="Jugadores"></section>
+<p class="sub" style="margin:10px 2px 0">Ropa perdida: se mezcla en una bolsa opaca y se saca sin mirar.</p>
+<div class="legend" aria-label="Leyenda">
+<span><i style="--c:var(--prueba)"></i>Prueba</span><span><i style="--c:var(--suerte)"></i>Suerte ☘</span><span><i style="--c:#0c0a0b"></i>De cine ▶</span><span><i style="--c:var(--postura)"></i>Posturas ♥</span><span><i style="--c:var(--escalera)"></i>Ascensor</span><span><i style="--c:#ff6b86"></i>Sube ↑ (avanzas)</span><span><i style="--c:#6fe0a8"></i>Baja ↓ (retrocedes)</span>
+</div>
+<section class="board" id="board" aria-label="Tablero de 50 casillas">
+<div class="start" id="startCell">Salida</div>
+<div class="tok" id="tok0" style="--tk:var(--him)" title="Él"><svg aria-hidden="true"><use href="#him"/></svg></div>
+<div class="tok" id="tok1" style="--tk:var(--her)" title="Ella"><svg aria-hidden="true"><use href="#her"/></svg></div>
+</section>
+</div>
+
+<div id="dock" hidden>
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(180deg,rgba(20,7,12,0) 0,rgba(20,7,12,.94) 28%,#14070c 100%);padding:26px 0 calc(env(safe-area-inset-bottom) + 12px)}
+.dockin{max-width:480px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.dturn{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 12px;border-radius:22px;background:linear-gradient(100deg,#2b121d,#1c0b13);background:linear-gradient(100deg,color-mix(in srgb,var(--tk) 42%,#1c0b13),#1c0b13 88%);border:1.5px solid var(--tk);box-shadow:0 0 24px color-mix(in srgb,var(--tk) 45%,transparent)}
+.dav{width:54px;height:54px;border-radius:50%;background:var(--tk);border:3px solid #fff;display:grid;place-items:center;color:#14070c;flex:none;animation:glow 2.2s ease-in-out infinite}
+.dav svg{width:32px;height:32px;fill:currentColor}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tk) 70%,transparent)}50%{box-shadow:0 0 0 9px transparent}}
+.dstat small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dctl .btn{flex:1}
+.dstat{min-width:0}
+.dstat b{display:block;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1;color:var(--tk)}
+.dstat span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.dctl{display:flex;align-items:center;gap:12px;flex:none}
+.die{width:54px;height:54px;border-radius:14px;background:#f6e6dc;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;gap:2px;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 -3px 0 rgba(0,0,0,.12);flex:none;place-items:center}
+.die i{width:9px;height:9px;border-radius:50%;background:#2a1219;opacity:0}
+.die i.on{opacity:1}
+.die.q{display:grid;place-items:center;font-family:var(--display);font-size:26px;color:#2a1219}
+.die.lg{width:84px;height:84px;padding:12px;border-radius:20px}
+.die.lg i{width:13px;height:13px}
+.die.rolling{animation:tumble .34s linear infinite}
+@keyframes tumble{0%{transform:rotate(0) scale(1)}25%{transform:rotate(14deg) scale(1.06)}50%{transform:rotate(-10deg) scale(1)}75%{transform:rotate(8deg) scale(1.06)}100%{transform:rotate(0) scale(1)}}
+</style>
+<div class="dockin"><div class="dturn" id="dTurn"><span class="dav"><svg aria-hidden="true"><use id="dUse" href="#him"/></svg></span><div class="dstat"><small id="dKick">Turno de</small><b id="dStatus"></b><span id="dSub"></span></div></div><div class="dctl"><div class="die" id="dockDie"></div><button class="btn big" id="rollBtn" type="button">Lanzar</button></div></div>
+</div>
+
+<div class="sheet" id="cardSheet" style="--c:var(--prueba)" aria-live="polite">
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(8,2,5,.74);align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet.mid{align-items:center;padding:16px}
+.panel{width:100%;max-width:480px;max-height:92%;overflow:auto;background:var(--panel);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-top:4px solid var(--c, var(--gold))}
+.sheet.mid .panel{border-radius:26px;border:1px solid var(--line);border-top:4px solid var(--c, var(--gold));max-height:88%}
+.kick{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kick b{color:var(--ink)}
+.kick .tag{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:3px 10px;margin-right:8px;letter-spacing:.08em;border:1px solid rgba(255,255,255,.3)}
+.ctext{font-family:var(--display);font-size:22px;line-height:1.38;margin:0 0 16px}
+.ctext em{color:var(--gold)}
+.note{background:rgba(217,164,65,.12);border:1px solid rgba(217,164,65,.4);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 14px}
+.pickbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--panel2)}
+.pickbox small{display:block;color:var(--muted);font-size:12.5px}
+.pickbox b{font-family:var(--display);font-size:22px;font-weight:500}
+.dicearea{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.dicearea .res{font-size:15px;color:var(--ink)}
+.dicearea .res b{font-family:var(--display);font-size:22px;font-weight:500;display:block}
+.posimg{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;background:var(--panel2);text-align:center}
+.posimg img{width:100%;max-height:46vh;object-fit:contain;background:#fff;border-radius:12px;padding:6px;display:block;margin:0 auto 10px}
+.posimg.dib img{margin:0 auto}
+.posimg.two{display:flex;align-items:center;gap:6px}.posimg.two img{width:44%;margin:0}.posimg .arr{color:var(--gold);font-size:26px;font-weight:700}
+.posimg .ph{border:1px dashed var(--line);border-radius:10px;padding:26px 10px;color:var(--muted);font-size:14px;margin-bottom:8px}
+.timer{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.timer .tv{font-family:var(--display);font-size:32px;min-width:3.2ch;font-variant-numeric:tabular-nums}
+.timer .sp{flex:1}
+.icon{width:42px;padding:9px 0}
+.icon[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.timer.warn{border-color:var(--accent);animation:pulse .5s ease-in-out infinite}
+.timer.warn .tv{color:var(--accent)}
+.timer.end{background:var(--accent);border-color:var(--accent);animation:flash .35s steps(2,jump-none) 10}
+.timer.end .tv{color:#fff}
+#cardSheet.alert .panel{box-shadow:inset 0 0 0 3px var(--accent)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes flash{0%{background:var(--accent)}100%{background:#fff3}}
+.actions{display:grid;gap:10px}
+.actions .btn{width:100%}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;padding:12px 0 0;cursor:pointer}
+.ask{display:grid;gap:12px}
+.ask .stepper{justify-content:center}
+.menu{display:grid;gap:10px}
+.menu h3{margin:0 0 4px;font-family:var(--display);font-style:italic;font-weight:500;font-size:26px}
+.rules h4{margin:16px 0 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.rules p,.rules li{font-size:15px;margin:0 0 6px;color:#ead9cf}
+.rules ul{margin:0;padding-left:18px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:#f6e6dc;color:#2a1219;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;z-index:70;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
+<div class="panel" id="cardPanel">
+<p class="kick" id="cKick"></p>
+<div id="cNotes"></div>
+<p class="ctext" id="cText"></p>
+<div id="cPick"></div>
+<div id="cMedia"></div>
+<div id="cDice"></div>
+<div id="cAdj"></div>
+<div id="cTimer" class="timer" hidden><span class="tv" id="tVal">1:00</span><span class="sp"></span><button class="btn sm gold" id="tStart" type="button">Iniciar</button><button class="btn sm ghost icon" id="tReset" aria-label="Reiniciar cronómetro" type="button">↺</button><button class="btn sm ghost icon" id="tSnd" aria-pressed="true" aria-label="Sonido del aviso" type="button">♪</button></div>
+<div class="actions" id="cActions"></div>
+<div id="cRefuse" style="text-align:center"></div>
+</div>
+</div>
+
+<div class="sheet mid" id="menuSheet" style="z-index:30"><div class="panel"><div class="menu" id="menuBody">
+<h3>Menú</h3>
+<button class="btn ghost" data-m="rules" type="button">Reglas y casillas</button><button class="btn ghost" data-m="vids" type="button">Revisar vídeos</button><button class="btn ghost" data-m="pin" type="button">Código de acceso</button>
+<button class="btn ghost" data-m="pause" type="button">Pausar la partida</button>
+<button class="btn ghost" data-m="cum" type="button">Alguien se ha corrido</button>
+<button class="btn ghost" data-m="new" type="button">Nueva partida</button>
+<button class="btn" data-m="close" type="button">Seguir jugando</button>
+</div></div></div>
+
+<div class="sheet mid" id="rulesSheet" style="z-index:40"><div class="panel rules">
+<h3 style="margin:0 0 6px;font-family:var(--display);font-style:italic;font-weight:500;font-size:28px">Reglas</h3>
+<h4>Objetivo</h4><p>Llegar a la casilla 50 antes que tu pareja, con la tirada exacta: si el dado te pasa de la 50, retrocedes los pasos que sobran (desde la 48, con un 5, llegas a la 50 y vuelves a la 47). Las cartas nunca te llevan más allá de la 49.</p>
+<h4>Turnos</h4><p>Al empezar, ambos tiráis el dado. Quien saque más vuelve a tirar y mueve su ficha. Al caer en una casilla, la app saca un reto al azar. Al terminarlo, juega el otro, salvo que la carta diga lo contrario.</p>
+<h4>Casillas</h4>
+<ul><li><b>Prueba:</b> un reto para hacer en pareja.</li><li><b>Suerte:</b> prendas, casillas, cambios de look.</li><li><b>De cine:</b> recrear una escena; la app elige el vídeo al azar.</li><li><b>Posturas:</b> la app elige una postura al azar, un minuto.</li><li><b>Ascensor:</b> las casillas con la misma letra están unidas. 10→25 (A) y 31→35 (C): el ascensor sube (avanzas) y pierdes una prenda que decide tu pareja. 20→15 (B) y 42→26 (D): el ascensor baja (retrocedes) y recuperas una prenda. La casilla de llegada no se activa.</li></ul>
+<h4>Prendas</h4><p>Se empieza con lo que lleváis puesto. Lo que se pierde va a un único montón común y solo se recupera si una carta lo permite. Podéis corregir los contadores con + y −. Un par de calzado o de calcetines cuenta como una prenda.</p><p>Toda la ropa que se vaya perdiendo se mezcla en un cubo o una bolsa opaca. Cuando alguien recupera o gana una prenda del montón, la saca sin mirar: puede ser suya o de su pareja, grande o pequeña.</p>
+<h4>Vidas extra</h4><p>Si no quieres o no puedes hacer un reto, puedes pasar hasta 2 veces y el turno pasa a tu pareja. A la tercera negativa pierdes la partida.</p>
+<h4>Correrse</h4><p>Quien se corra antes pierde, aunque no se haya llegado a la 50. Paga el premio y da placer al otro hasta que también termine. O se pausa hasta que se recupere, según el modo elegido.</p>
+<h4>Pausas</h4><p>Podéis parar y retomar horas o días después. Durante la pausa nadie se pone ni se quita ropa.</p>
+<h4>Siempre</h4><p>Cualquiera de los dos puede parar el juego cuando quiera.</p>
+<button class="btn block" data-m="closeRules" type="button">Entendido</button>
+</div></div>
+
+<div class="sheet mid" id="pauseSheet" style="z-index:50"><div class="panel"><div class="menu">
+<h3 id="pauseTitle">Partida en pausa</h3>
+<p id="pauseMsg" style="margin:0 0 6px;color:#ead9cf">Nadie se pone ni se quita ropa durante la pausa.</p>
+<button class="btn gold big" id="resumeBtn" type="button">Reanudar partida</button>
+</div></div></div>
+
+<div class="sheet mid" id="overSheet" style="z-index:60;--c:var(--gold)"><div class="panel"><div class="menu">
+<p class="kick" style="margin:0">Fin de la partida</p>
+<h3 id="overTitle" style="font-size:36px"></h3>
+<p id="overBody" style="margin:0;color:#ead9cf"></p>
+<button class="btn gold big" id="againBtn" type="button">Nueva partida</button>
+</div></div></div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- utilidades ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+const die=()=>rnd(6)+1;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const KEY='casilla50.partida.v1';
+const bit=s=>'https://bit.ly/'+s;
+
+/* ---------- tablero ---------- */
+const TYPE={};for(let n=1;n<=50;n++)TYPE[n]='prueba';
+[3,7,13,19,27,33,35,40,44,49].forEach(n=>TYPE[n]='suerte');
+[6,11,18,24,30,36,41,46].forEach(n=>TYPE[n]='cine');
+[12,23,34,45].forEach(n=>TYPE[n]='postura');
+[10,20,31,42].forEach(n=>TYPE[n]='escalera');
+TYPE[50]='final';
+const LADDER={10:25,20:15,31:35,42:26};
+const DOWN='#ff6b86',UP='#6fe0a8';
+const LIFT={10:{l:'A',c:DOWN,entry:1,up:0},25:{l:'A',c:DOWN},20:{l:'B',c:UP,entry:1,up:1},15:{l:'B',c:UP},31:{l:'C',c:DOWN,entry:1,up:0},35:{l:'C',c:DOWN},42:{l:'D',c:UP,entry:1,up:1},26:{l:'D',c:UP}};
+const LABEL={prueba:'Prueba',suerte:'Suerte',cine:'De cine',postura:'Posturas',escalera:'Ascensor',final:'Casilla final'};
+
+const PIC={
+prueba:'<svg class="pic" viewBox="0 0 32 32"><path fill="#fff" d="M16 3c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 1-7 1-11z"/></svg>',
+suerte:'<svg class="pic" viewBox="0 0 32 32"><g fill="#fff"><circle cx="12" cy="12" r="5.5"/><circle cx="20" cy="12" r="5.5"/><circle cx="12" cy="20" r="5.5"/><circle cx="20" cy="20" r="5.5"/></g><path d="M16 17q2 7 7 11" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+cine:'<svg class="pic" viewBox="0 0 32 32"><rect x="3" y="12" width="26" height="16" rx="2.5" fill="none" stroke="#d9a441" stroke-width="2"/><polygon points="13,15.5 13,25 21.5,20.2" fill="#d9a441"/><g transform="rotate(-9 3 10)"><rect x="3" y="4.5" width="26" height="6" rx="1.5" fill="#d9a441"/><path d="M9.5 4.5l-3 6M16.5 4.5l-3 6M23.5 4.5l-3 6" stroke="#0b0b0b" stroke-width="1.8"/></g></svg>',
+postura:'<svg class="pic" viewBox="0 0 32 32"><path fill="#fff" d="M16 28C5 20 3 13 3 10a6.2 6.2 0 0 1 13-2 6.2 6.2 0 0 1 13 2c0 3-2 10-13 18z"/></svg>'};
+const liftPic=(up,c)=>`<svg class="pic" viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="27" rx="3" fill="rgba(42,18,25,.08)" stroke="#2a1219" stroke-width="2"/><path fill="${c}" stroke="#2a1219" stroke-width="1.2" d="${up?'M16 5l7 8h-4.5v4h-5v-4H9z':'M16 17l7-8h-4.5V5h-5v4H9z'}"/><path d="M16 19v10M8 19h16" stroke="#2a1219" stroke-width="1.6"/></svg>`;
+const PRIZES=['Una cena romántica','4 días seguidos con polvo antes de subir al dormitorio','1 semana con dos revolcones diarios','Un regalo erótico sorpresa','Un día juntos sin ir a trabajar, entre semana'];
+const VIDEOS=["q6f55vfqt0hj02a86lfgs/Juego_001.mov?rlkey=p67aloljxxm1upuuwv4egivs0", "hz9huos0sk2u4sacv7e0l/Juego_002.mp4?rlkey=u8ks3czf0f72lbsiw9ymanzjl", "onbytdf22gmpz49z8saa1/Juego_003.mov?rlkey=oschc0sz0gg3eutc3ezwgwhey", "4liz0pr21pe52dwx6cicd/Juego_004.mp4?rlkey=u9ufpkscr2frgx0favd1zem0m", "res44tvbji6sy7zsj26we/Juego_005.mov?rlkey=0i7270z7zvucwvjuix2xixoby", "h0aymdf1peqs4h17bchub/Juego_006.mov?rlkey=095kl2nbblefguvglz2qc5v26", "pztx8ugzocccj5giq4vzn/Juego_007.mov?rlkey=29n9ffmywenikx4xqrs0t9zo3", "7lrue59y8dqh47u3rmuhd/Juego_008.mov?rlkey=tn4992v7iw3dx4za800bn1lbw", "8xetmdxibmnknmfxa4z0e/Juego_009.mp4?rlkey=mufiz6fmlhgv3fv6o4o758j2u", "luvpe1bpejotdn50lf98g/Juego_010.mp4?rlkey=68rikskr1va2j2yjog0dy8zlu", "u8bi8vz81ay0ztuvj2yog/Juego_011.mov?rlkey=b6x5qgdjzh44f1edfce0d6uu4", "w047gq9bbmgm4kd3rdppj/Juego_012.mov?rlkey=t39ct0p30ygz4ef552oxyrimw", "kwafc2vibbhhm4icgfzyk/Juego_013.mov?rlkey=86nowklk8i0vcynreczo7ysw3", "ln0sove2yid74ueeezjeb/Juego_014.mov?rlkey=mr096l9yee0jg7fls7ix1p79s", "9aknukywkd4361zul3mdo/Juego_015.mp4?rlkey=7x8y8ynse6jms9oy0aydzw6rf", "f65ilqq315ls18winxwcn/Juego_016.mp4?rlkey=dyppl4tyhvmxi5zg0z5un8e9x", "l8txlaj83iz0mcl7zhkga/Juego_017.mov?rlkey=4x6s8va1z1h9fwkyj8d9jc4mt", "reqa89xc6sreef0v21gtu/Juego_018.mp4?rlkey=4pu2f6xppzhtdaucoddhtftg9", "z5j8t976ilkbr6byrhh2u/Juego_019.mp4?rlkey=iy2i55vyv394kaozfd5zfmgqn", "0nrt3h6rpui5va2ty4dmk/Juego_020.mov?rlkey=9eqn55ntc0cu4ikif5n7edcfq", "5j4lce5jbyk1mtfupsgx2/Juego_021.mp4?rlkey=nnxcah9ud9hd37b5w8po5853z", "7g74e619t02rsmybmm7zb/Juego_022.mp4?rlkey=7iruiyqq562ler8x9s4yl606x", "usxzvzjkn5avhyjeb35vr/Juego_023.mp4?rlkey=uedy8f0h5se182zu49tmiqbjt", "6myushj6lqx9ceee2o5wg/Juego_024.mov?rlkey=atp4fkh2slt87kc2m95e7lcva", "1s0k1efdp83hdoijk1106/Juego_025.mov?rlkey=nof43jb8hep31lygvhqav19qz", "qmhrj3y69216bf2aej5h9/Juego_026.mov?rlkey=z4p59fljsmxq1tpn7nwkyq7v1", "afzm06spe6797oh45vumk/Juego_027.mp4?rlkey=fwaft2eomckxlhah31pk21efd", "wvvi0l9ir4dt1f2pozgsh/Juego_028.mp4?rlkey=swmhte8n3gyffwfa2zfd6uu7j", "31a0bhxx0je0c4sktxre0/Juego_029.mov?rlkey=fggvdu69iygrd9kkfakxpqca9", "luwsqbusec5x4cgcakt9g/Juego_030.mp4?rlkey=tfw2d1euimbnxuvp4s2baukgn", "ccjeuecv1oxbks7zwm62o/Juego_031.mp4?rlkey=shflenrp0bdcxlny3rginosal", "ea9xdz6j60ivocfm8a1c5/Juego_032.mov?rlkey=i3ysld9o0farxfuam1pj6514w", "caf7kwgtf3amll49pa24q/Juego_033.mov?rlkey=9uelwa6qyng320nx4uz61qovv", "xi4c3mrqeo4atww8imsii/Juego_034.mov?rlkey=27bf6r8m6yrdnivd5ufucgl6a", "5t4782a8ofmzp17ohefrf/Juego_035.mov?rlkey=ig2e4eoq75rih1cvgcjnukmtf", "uypv6hk3m82d2whz5w2vx/Juego_036.mov?rlkey=cbuzkd221zvmwn5l2k6jrbqxj", "17g8iryp9abp3i9nt2rp0/Juego_037.mov?rlkey=04bf3r70vihc7tcy2i36ms184", "n9425fbv0ecqrxg7iityi/Juego_038.mov?rlkey=98kkzaqwic365ipe56antxu8w", "uiczu93yda8cqt76qfqlz/Juego_039.mov?rlkey=8txtry2007q8jrsq9ut09codb", "0qpyzj5al9imcfrxrcz8i/Juego_040.mov?rlkey=0w5gnklbnj8pql3w618we6tzr", "fi89ppn8kk226nxuh1dyo/Juego_041.mov?rlkey=wg8yn4hh3zjhv80zkk0mnz6ng", "s2i09lr76ksjlejylbjr4/Juego_042.mov?rlkey=p9eqvthofpl15bfeifjuczqgq", "sb9bl9m6c4qvk59odlwef/Juego_044.mov?rlkey=sj2grm4ujm2uz0ck8ywremfnf", "7dilnu9vhjtqvy6413q59/Juego_045.mov?rlkey=m15thbq5zo3hmjcx0q46r358b", "p90q2wgsan2btj24v4jma/Juego_046.mov?rlkey=46qxbecwck5elp12u3rh69moy", "ov5mdqtuksfop4nor50nj/Juego_047.mov?rlkey=4od2ilu870z5kgpoecbqbqkgs", "95s0ihlqukpk7d0sdb5zb/Juego_048.mp4?rlkey=th6q9kihd5ar18yax4tgyrka7", "ggaijiif4admvrgzi07iw/Juego_050.mp4?rlkey=bucjwvsrqvyyi2zkgz2x23jhf", "cuzg2ltjwx2rf4zpkaq34/Juego_051.mp4?rlkey=5zo2lg196fht704od42ag42yp", "9btxp9rgr5mvd2l1k4g37/Juego_052.mp4?rlkey=u7u1wm5swefv38a442dx0316q", "8n8euqwkn1hj7f6a8aifs/Juego_053.mp4?rlkey=213ultgv4c2czieon4kc3m159", "fhs8rqfa86oag78fs01ur/Juego_054.mp4?rlkey=ifepsohvchd6ab25ihj0u3577", "cr7ivgkoo302y83lyzjww/Juego_055.mp4?rlkey=qqbr4uncnuhl5ztm93xfv7mem", "1xb5i18gduss7b3flsf6n/Juego_056.mp4?rlkey=8d1hzn02jy0rwwmthl199aakn", "uddwfanar80j5qe2a7cgh/Juego_057.mp4?rlkey=064zyyteiq0272u568m4sz5z8", "s5z5noprbfyxm4113dcz6/Juego_058.mp4?rlkey=pyuhrx20clky91nvqyugx186n", "h6m8h99em8ezqdcnqbbfm/Juego_059.mp4?rlkey=9ci18k98kucwrgoonvjcadavu", "ur650dzx5m35fy8ad29ti/Juego_060.mp4?rlkey=7rxlcuc1umstdw753r0eg8iam", "k7b7d0pyzpb4u4ei7wyds/Juego_061.mp4?rlkey=bdonsgzgfm7l39wpb8xerdo1n", "iefd6k0kyvu7k1aus0bs7/Juego_062.mp4?rlkey=6gdctfje2flq55of7qk24xqng", "nlgejs0z1hgh25ln81fgd/Juego_063.mp4?rlkey=ws1uz20xv55ojyr1ducx3kv05", "8ia2pgbelx36keskemant/Juego_064.mp4?rlkey=pyd993t6i93yglukw9m4noe34", "089vxck8s8aa67atmkbk9/Juego_065.mp4?rlkey=zllne1pe9g09ak7zp955v4xha", "isztg3tu0nds5c51kxxv4/Juego_066.mp4?rlkey=1pda6w4kaq3spia7xp842hm8b", "agbkf04e7n2rnsmh39rsg/Juego_067.mp4?rlkey=yaq1qg4stflpfrq8mp0cx5dnc", "n8ipbgxks7xw6ihdj4mjo/Juego_068.mp4?rlkey=2ufx7bx8wrb7kakgs02y1gx2z", "pjo2k59akbq36wl0kgqcs/Juego_069.mp4?rlkey=iygqstukbrpf4zlara9z7sbux", "vn8p0yhdk6ll9hamctf6o/Juego_070.mp4?rlkey=d6o7pzoqguy29worajeye04m1", "we9pth2m4ot7dcv8wwymz/Juego_071.mp4?rlkey=n91ivjvaefwr5itmf7mxyzal1", "1fixpbqvlk7m8piup89td/Juego_072.mp4?rlkey=feigayxgctbfd0xvjqkkz2a27", "za3o8saucx4p4ijy8441k/Juego_073.mp4?rlkey=55gsnjeg4aj3wxawrqwdlt1vl", "vpmhemoq11vicux95czow/Juego_074.mp4?rlkey=93eb7nrspf3a39fup82pd5azs", "aj9kwjskn6txogibbwucq/Juego_075.mp4?rlkey=ue5t5ykoa40no9evehmr1m0i7"];
+const vnum=n=>{const m=/Juego_(\d+)/.exec(VIDEOS[n-1]||'');return m?+m[1]:n};
+/* ropa que lleva cada personaje al acabar la escena. f = ella, m = él (null = conserva su ropa). Clave = número del archivo Juego_NNN */
+const VINFO={"1":{"t":"Día de nieve","f":{"n":5,"l":"botas, shorts vaqueros, top, gorro de nieve, abrigo"},"m":{"n":4,"l":"pantalón vaquero, sudadera, calcetines, deportivos"}},"2":{"t":"Cocktail","f":{"n":2,"l":"vestido y tanga"},"m":{"n":2,"l":"pantalón y camisa"}},"3":{"t":"Litera compartida","f":{"n":2,"l":"top y tanga"},"m":{"n":2,"l":"camiseta y calzoncillo"}},"4":{"t":"El masaje","f":null,"m":null,"nota":"Este vídeo no requiere cambio de vestuario: se realiza con la ropa que tenéis actualmente."},"5":{"t":"En el campo","f":{"n":7,"l":"short vaquero, camiseta, camisa, sujetador, tanga, calcetines y botas"},"m":{"n":4,"l":"pantalón vaquero, camisa de cuadros, calcetines y botas"}},"6":{"t":"Despertar en la cama","f":null,"m":null,"nota":"Este vídeo no requiere cambio de vestuario: se realiza con la ropa que tenéis actualmente."},"7":{"t":"En la cocina","f":{"n":3,"l":"minifalda vaquera, tanga y top"},"m":{"n":3,"l":"pantalón vaquero, calzoncillo y camiseta"}},"8":{"t":"En el ascensor","f":{"n":4,"l":"vestido, tanga, calcetines y botas"},"m":{"n":5,"l":"pantalón corto, calzoncillo, camiseta, calcetines y calzado"}},"9":{"t":"Contra la pared","f":{"n":3,"l":"vestido, sujetador y bragas"},"m":{"n":1,"l":"pantalon corto"}},"10":{"t":"En el gym","f":{"n":4,"l":"top, mallas, calcetines y calzado"},"m":{"n":4,"l":"camiseta, pantalón corto, calcetines y calzado deportivo"}},"11":{"t":"De compras","f":{"n":6,"l":"mallas, top, sujetador, tanga, calcetines y camiseta"},"m":{"n":5,"l":"camiseta, pantalón, calzoncillo, calcetines y deportivos"}},"12":{"t":"La habitación blanca","f":{"n":4,"l":"jersey, falda, tanga y medias"},"m":{"n":0,"l":""}},"13":{"t":"La habitación blanca 2","f":{"n":4,"l":"jersey, falda, tanga y medias"},"m":{"n":0,"l":""}},"14":{"t":"Día de nieve 2","f":{"n":5,"l":"botas, shorts vaqueros, top, gorro de nieve, abrigo"},"m":{"n":4,"l":"pantalón vaquero, sudadera, calcetines, deportivos"}},"15":{"t":"Jugadora de basket","f":{"n":6,"l":"camiseta, pantalón corto, sujetador, tanga, calcetines y deportivos"},"m":{"n":5,"l":"camiseta, pantalón corto, calzoncillos, calcetines y deportivos"}},"16":{"t":"Jugadora de basket 2","f":{"n":6,"l":"camiseta, pantalón corto, sujetador, tanga, calcetines y deportivos"},"m":{"n":5,"l":"camiseta, pantalón corto, calzoncillos, calcetines y deportivos"}},"17":{"t":"Ciclistas","f":{"n":5,"l":"minifalda, top, bragas, calcetines y deportivos"},"m":{"n":5,"l":"pantalón vaquero, polo, calzoncillos, calcetines y deportivos"}},"18":{"t":"Buenos días","f":null,"m":null,"nota":"Este vídeo no requiere cambio de vestuario: se realiza con la ropa que tenéis actualmente."},"19":{"t":"Cero ganas","f":{"n":6,"l":"short vaquero, top, bragas, sujetador, calcetines y calzado"},"m":{"n":5,"l":"vaqueros, camiseta, calzoncillos, calcetines y calzado"}},"20":{"t":"El vestidor","f":{"n":2,"l":"vestido y tanga"},"m":{"n":2,"l":"pantalón y camisa"}},"21":{"t":"La sauna","f":{"n":0,"l":""},"m":{"n":0,"l":""},"nota":"Ambos desnudos: solo podéis utilizar una toalla para cada uno."},"22":{"t":"La sauna 2","f":{"n":0,"l":""},"m":{"n":0,"l":""},"nota":"Ambos desnudos: solo podéis utilizar una toalla para cada uno."},"23":{"t":"Androide","f":null,"m":null,"nota":"Este vídeo no requiere cambio de vestuario: se realiza con la ropa que tenéis actualmente."},"24":{"t":"Conversación de cama","f":null,"m":null,"libre":1,"nota":"Vestuario libre: podéis representarlo con vuestra ropa actual, o cambiaros si queréis clavar el look del vídeo."},"25":{"t":"Aburridos en el salón","f":null,"m":null,"libre":1,"nota":"Vestuario libre: podéis representarlo con vuestra ropa actual, o cambiaros si queréis clavar el look del vídeo."},"26":{"t":"Deportistas","f":{"n":4,"l":"top, short vaquero, tanga y medias"},"m":{"n":2,"l":"camiseta y vaqueros"}},"27":{"t":"Relax en la chimenea","f":{"n":3,"l":"jersey largo, tanga y botas"},"m":{"n":3,"l":"vaqueros, jersey y calzado"}},"28":{"t":"Relax en la chimenea 2","f":{"n":4,"l":"jersey largo, tanga, calcetines y botas"},"m":{"n":4,"l":"vaqueros, jersey, calcetines y calzado"}},"29":{"t":"Aburridos en el salón","f":{"n":5,"l":"top, minifalda vaquera, tanga, calcetines y deportivos"},"m":{"n":5,"l":"polo, vaqueros, calzoncillos, calcetines y calzado"}},"30":{"t":"Lavado de dientes","f":{"n":2,"l":"vestido y braga"},"m":{"n":2,"l":"pantalón corto y camiseta"}},"31":{"t":"Preparados para salir","f":{"n":3,"l":"vestido, zapatos de tacón y tanga"},"m":{"n":5,"l":"camisa, pantalón, calzoncillos, calcetines y calzado"}},"32":{"t":"Balcón a la playa","f":{"n":5,"l":"top, short vaquero, tanga, calcetines y calzado Converse"},"m":{"n":2,"l":"pantalón corto y camiseta"}},"33":{"t":"Balcón a la playa 2","f":{"n":5,"l":"top, short vaquero, tanga, calcetines y calzado Converse"},"m":{"n":2,"l":"pantalón corto y camiseta"}},"34":{"t":"Tarde de campo","f":{"n":5,"l":"sujetador/top, falda, tanga, calcetines y calzado Converse"},"m":{"n":4,"l":"pantalón corto, camiseta, calcetines y deportivos"}},"35":{"t":"Tarde de campo 2","f":{"n":4,"l":"sujetador/top, falda, calcetines y calzado Converse"},"m":{"n":4,"l":"pantalón corto, camiseta, calcetines y deportivos"}},"36":{"t":"","f":{"n":0,"l":""},"m":{"n":0,"l":""},"nota":"Ambos os tenéis que desnudar completamente, perdiendo todas las prendas que teníais hasta el momento."},"37":{"t":"A solas en el dormitorio","f":null,"m":null,"libre":1,"nota":"Vestuario libre: podéis representarlo con vuestra ropa actual, o cambiaros si queréis clavar el look del vídeo."},"38":{"t":"A solas en el dormitorio","f":null,"m":null,"libre":1,"nota":"Vestuario libre: podéis representarlo con vuestra ropa actual, o cambiaros si queréis clavar el look del vídeo."},"39":{"t":"Buenos días en ropa interior","f":null,"m":null,"libre":1,"nota":"Vestuario libre: podéis representarlo con vuestra ropa actual, o cambiaros si queréis clavar el look del vídeo."},"40":{"t":"En la furgoneta","f":{"n":5,"l":"top, tanga, short, calcetines y deportivos Converse"},"m":{"n":2,"l":"calcetines y deportivos"}},"41":{"t":"En el super","f":{"n":3,"l":"vestido, braga del bañador y chanclas"},"m":{"n":3,"l":"camiseta, pantalón y chanclas"}},"42":{"t":"En la ducha","f":null,"m":null,"libre":1,"nota":"Vestuario libre: podéis representarlo con vuestra ropa actual, o cambiaros si queréis clavar el look del vídeo."},"44":{"t":"En la ducha 2","f":{"n":4,"l":"camisa, falda, bragas y medias"},"m":{"n":2,"l":"camiseta y calzoncillos"}},"45":{"t":"Una del oeste","f":{"n":5,"l":"gorro, top, short vaquero, calcetines y botas cowboy"},"m":{"n":6,"l":"gorro, camisa de cuadros, camiseta, pantalón vaquero, calcetines y botas"}},"46":{"t":"En el hotel","f":{"n":5,"l":"mallas, camiseta, tanga, calcetines y botas"},"m":{"n":1,"l":"calzoncillos"}},"47":{"t":"Taxi al campo","f":{"n":6,"l":"abrigo, vestido, sujetador, tanga, medias y botas"},"m":{"n":6,"l":"abrigo, camiseta, pantalón, calzoncillos, calcetines y botas"}},"48":{"t":"Buenos días","f":{"n":2,"l":"sujetador y vestido"},"m":{"n":2,"l":"camiseta y pantalón"}},"50":{"t":"Estiramientos","f":{"n":4,"l":"mallas, top deportivo, calcetines y deportivos"},"m":{"n":4,"l":"pantalón corto, camiseta, calcetines y deportivos"}},"51":{"t":"Llegando a casa 1","f":{"n":4,"l":"pantalón, bragas, camiseta y zapatos"},"m":{"n":4,"l":"pantalón, camisa, calcetines y calzado"}},"52":{"t":"Llegando a casa 2","f":{"n":4,"l":"pantalón, bragas, camiseta y zapatos"},"m":{"n":4,"l":"pantalón, camisa, calcetines y calzado"}},"53":{"t":"Vamos a la cama","f":{"n":1,"l":"vestido"},"m":{"n":1,"l":"calzoncillo"}},"54":{"t":"Del ascensor al dormitorio","f":{"n":5,"l":"vestido, tanga, sujetador, medias y botas"},"m":null,"nota":"Él puede continuar con la ropa que lleva en este momento."},"55":{"t":"Star Wars","f":{"n":4,"l":"vestido, botas, bragas y sujetador"},"m":null,"nota":"Él puede continuar con la ropa que lleva en este momento."},"56":{"t":"En el parque 1","f":{"n":3,"l":"camiseta, falda y calzado"},"m":{"n":4,"l":"camiseta, pantalón, calcetines y deportivos"}},"57":{"t":"En el parque 2","f":{"n":3,"l":"camiseta, falda y calzado"},"m":{"n":4,"l":"camiseta, pantalón, calcetines y deportivos"}},"58":{"t":"Día de escalada 1","f":{"n":4,"l":"top, short, calcetines y deportivos"},"m":{"n":4,"l":"Camiseta, pantalón corto, calcetines y deportivos"}},"59":{"t":"Día de escalada 2","f":{"n":4,"l":"top, short, calcetines y deportivos"},"m":{"n":4,"l":"Camiseta, pantalón corto, calcetines y deportivos"}},"60":{"t":"Día de escalada 3","f":{"n":4,"l":"top, short, calcetines y deportivos"},"m":{"n":4,"l":"Camiseta, pantalón corto, calcetines y deportivos"}},"61":{"t":"Día de escalada 4","f":{"n":4,"l":"top, short, calcetines y deportivos"},"m":{"n":4,"l":"Camiseta, pantalón corto, calcetines y deportivos"}},"62":{"t":"Del ascensor al dormitorio","f":{"n":5,"l":"vestido, tanga, sujetador, medias y botas"},"m":{"n":1,"l":"camiseta"}},"63":{"t":"Entrenamiento","f":{"n":3,"l":"top, mallas, calcetines"},"m":{"n":0,"l":""}},"64":{"t":"La parejita 1","f":{"n":3,"l":"falda, top y tanga"},"m":{"n":3,"l":"pantalones, camiseta y calcetines"}},"65":{"t":"La parejita 2","f":{"n":3,"l":"falda, top y tanga"},"m":{"n":3,"l":"pantalones, camiseta y calcetines"}},"66":{"t":"Running","f":{"n":6,"l":"gorra, sudadera, mallas, tanga, calcetines y deportivos"},"m":null,"nota":"Él puede continuar con la ropa que lleva en este momento."},"67":{"t":"Superhéroes 1","f":{"n":6,"l":"camiseta, chupa, guantes, short, medias y botas"},"m":{"n":5,"l":"mallas, camiseta, calzoncillos por encima, calcetines por encima y capa"}},"68":{"t":"Superhéroes 2","f":{"n":6,"l":"camiseta, chupa, guantes, short, medias y botas"},"m":{"n":5,"l":"mallas, camiseta, calzoncillos por encima, calcetines por encima y capa"}},"69":{"t":"Superhéroes 3","f":{"n":6,"l":"camiseta, chupa, guantes, short, medias y botas"},"m":{"n":5,"l":"mallas, camiseta, calzoncillos por encima, calcetines por encima y capa"}},"70":{"t":"Sensualidad","f":{"n":4,"l":"falda, botas, top y chaqueta"},"m":{"n":2,"l":"Camiseta y pantalón"}},"71":{"t":"Flexibilidad en el gym","f":{"n":4,"l":"top, short, calcetines y deportivos"},"m":{"n":3,"l":"camiseta (rompible), pantalón corto y calcetines"}},"72":{"t":"Celda stop 1","f":{"n":4,"l":"chaqueta, minifalda, medias y calzado"},"m":{"n":5,"l":"camiseta, pantalón, calzoncillos, calcetines y deportivos"}},"73":{"t":"Celda stop 1","f":{"n":4,"l":"chaqueta, minifalda, medias y calzado"},"m":{"n":5,"l":"camiseta, pantalón, calzoncillos, calcetines y deportivos"}},"74":{"t":"Parálisis","f":{"n":3,"l":"bragas, top y sobrecamisa"},"m":{"n":4,"l":"pantalón, camiseta, calzoncillos y calzado"}},"75":{"t":"Peli porno","f":{"n":5,"l":"Top, tanga, minifalda, calcetines y botas"},"m":{"n":5,"l":"camiseta, camisa, pantalón, calcetines y calzado"}}};
+const vtitle=n=>{const v=VINFO[vnum(n)];return v&&v.t?v.t:'Vídeo '+String(vnum(n)).padStart(3,'0')};
+const infoHTML=n=>{const v=VINFO[vnum(n)];if(!v)return '';const L=(nm,x)=>x?`<p style="margin:6px 0"><b>${esc(nm)} · ${x.n} ${x.n===1?'prenda':'prendas'}</b>${x.n?': '+esc(x.l):' (sin nada)'}</p>`:`<p style="margin:6px 0"><b>${esc(nm)}</b>: conserva su ropa</p>`;
+const him=S.p.find(p=>p.g==='m')||S.p[0],her=S.p.find(p=>p.g==='f')||S.p[1];
+const body=(!v.f&&!v.m)?'':L(her.name,v.f)+L(him.name,v.m);
+return `<details class="vinfo"><summary>ℹ Ropa de esta escena</summary>${body}${v.nota?`<p style="margin:6px 0;color:var(--muted)">${esc(v.nota)}</p>`:''}</details>`};
+const videoUrl=n=>'https://www.dropbox.com/scl/fi/'+VIDEOS[n-1]+'&raw=1';
+const imgSrc=(L,n)=>'img/'+L+n+'.png'; /* 24 posturas sueltas: A1..A6, B1..D6 */
+
+/* ---------- cartas ---------- */
+/* Efectos: lose/gain (prendas del que juega), oLose/oGain (de su pareja), move/oMove, moveTo, swap, gainAll, loseAllBut, capWorn, note,
+   turn:'again' (vuelve a tirar) o 'pass' (por defecto), turnTo: índice del jugador. */
+const D={prueba:[],suerte:[],cine:[],postura:[],escalera:[],final:[]};
+
+const EST=`Practicad la penetración tal y como muestra la figura durante 1 minuto, en el cual ninguno de los dos puede moverse: cero vaivenes, cero rebotes y cero desplazamientos. Quietos, sin mover un músculo.
+Si alguien se mueve o se rinde antes de tiempo, pierde 1 prenda, que va al montón común (si fallan los dos, 1 prenda cada uno). Si alguien se corre, pierde la partida, según el modo elegido.
+Si aguantáis los dos inmóviles todo el minuto, recupera el turno quien tenga menos prendas puestas; si empatáis, decide quien ha robado la carta.`;
+const EST_OPTS=[{l:'Hemos aguantado el minuto',e:{fewer:'turn'}},{l:(m,t)=>`Ha fallado ${m.name}`,e:{lose:1,turn:'pass'}},{l:(m,t)=>`Ha fallado ${t.name}`,e:{oLose:1,turn:'pass'}},{l:'Hemos fallado los dos',e:{lose:1,oLose:1,turn:'pass'}},{l:'Alguien se ha corrido…',cum:1}];
+D.prueba=[
+{id:'p01',t:`Tu pareja debe vendarse los ojos y dar varias vueltas sobre sí. Mientras, quédate inmóvil e ve nombrando una a una estas partes: boca, mano, pezón, nuca, nalga, {SEXO}. Tu pareja tiene que besarte cada zona nombrada sin usar las manos para tocarte ni ubicarte. Si acierta al menos cuatro de las seis, recupera el turno; si no, pierde dos prendas.`,win:{ok:{turn:'pass'},ko:{oLose:2,turn:'again'}},lab:['Ha acertado 4 o más','Ha fallado']},
+{id:'p02',t:`Adivina qué he comido. Bebe o come algo (licor, fruta, chocolate…) y besa con pasión a tu pareja. Si adivina qué has tomado, recupera el turno. Si no lo adivina, vuelves a tirar tú y tu pareja pierde una prenda.`,win:{ok:{turn:'pass'},ko:{oLose:1,turn:'again'}},lab:['Lo ha adivinado','No lo ha adivinado']},
+{id:'p04',t:`Con un rotulador lavable, escribe una palabra sobre uno de los pezones de tu pareja. Si la adivina, tu pareja recupera el turno y tú tienes que borrarla en un minuto a base de lametones. Si no la adivina, vuelves a tirar tú. En esta prueba no se pierden prendas.`,tm:60,win:{ok:{turn:'pass'},ko:{turn:'again'}},lab:['Lo ha adivinado','No lo ha adivinado']},
+{id:'p05',t:`Hora de gimnasio. Descubre tu sexo y el de tu pareja, al menos entre rodilla y ombligo, y haz 12 fondos con su cuerpo boca arriba bajo el tuyo, rozándoos el sexo cada vez que bajas. Si consigues hacer los 12, vuelves a tirar. Si no, tu pareja saca 2 prendas del montón de ropa perdida y recupera el turno.`,win:{ok:{turn:'again'},ko:{oGain:2,turn:'pass'}},lab:['He hecho los 12','No he podido']},
+{id:'p08',t:`Deletrea en menos de un minuto, en sentido inverso, el nombre y los apellidos de tu pareja mientras te da placer en el sexo con las manos o la boca, sin quitarte ninguna prenda de las que llevas ahora. Si te equivocas en una sola letra, el turno pasa a tu pareja y pierdes una prenda.`,tm:60,win:{ok:{turn:'again'},ko:{lose:1,turn:'pass'}},lab:['Sin errores','Me he equivocado']},
+{id:'p09',t:`Entra en una habitación totalmente a oscuras y desnúdate por completo, excepto una única prenda. Deja entrar a tu pareja: tiene solo 20 segundos para tantear tu cuerpo y encontrar en la oscuridad la prenda que llevas. Si la encuentra, gana y debe ponérsela. Tú puedes volver a vestirte con todo menos con esa prenda.`,tm:20,done:{turn:'pass'}},
+{id:'p14',t:`Reto challenge de outfit: A ciegas con estilo. Siéntate de espaldas al vestidor (o con los ojos vendados) mientras tu pareja te ofrece 5 pares de prendas o complementos (uno en cada mano).
+• Señala izquierda o derecha sin mirar para ir eligiendo cada pieza.
+• Al terminar, vístete con el outfit que te haya tocado y sigue jugando con él. La ropa que tenías antes pasa al montón de ropa perdida.
+• Al pulsar «Hecho», tu contador de prendas pasa a 5.
+Haced un vídeo parecido al que se muestra 😅`,vid:[{u:'s9kyxqz2pevqrpoks2gzf/Challenge_ropa.mp4?rlkey=zf7n3u2kbu6fmrxy37m99top8',l:'Ver el vídeo del reto'}],done:{setWorn:5,turn:'pass'}},
+{id:'p15',t:`Deja el sexo de tu pareja al descubierto: tendrá que beberse 5 vasos de agua mientras se lo lames. No puedes parar hasta que se los haya bebido. Después, vuelves a tirar y sacas sin mirar una prenda del montón de ropa perdida por lo bien que lo has hecho.`,done:{gain:1,turn:'again'}},
+{id:'p16',t:`Hora del gimnasio. Realizad, uno con el cuerpo del otro, los 6 ejercicios del vídeo con la ropa que llevéis ahora (sea mucha o poca): hip thrust, sentadilla, peso muerto, curls, fondos y press de banca. Recupera el turno quien consiga hacer de forma «óptima» más ejercicios.`,vid:[{u:'73zm4spwbkt66ejj8hq2s/Gym.mp4?rlkey=rxty1x2mqb8e16iv7h8u86p69',l:'Ver el vídeo de los ejercicios'}],who:{w:{},l:{}}},
+{id:'p17',t:`Toma prestada la mano de tu pareja y date placer con ella en tu sexo al descubierto durante 1 minuto. Después, el turno pasa a tu pareja.`,tm:60,done:{turn:'pass'}},
+{id:'p21',t:`Cuenta atrás en voz alta desde 100 hasta 0 mientras tu pareja te come los pezones (puede alternar entre uno y otro). Si te equivocas 3 o más veces, el turno pasa a tu pareja.`,win:{ok:{turn:'again'},ko:{turn:'pass'}},lab:['Menos de 3 fallos','3 o más fallos']},
+{id:'p22',t:`Busca, muerde, lame… el sexo de tu pareja durante un minuto, pudiendo apartar únicamente una de las prendas que lo cubren ahora mismo. Después, el turno pasa a tu pareja.`,tm:60,done:{turn:'pass'}},
+{id:'p25',t:`Toma prestada la mano de tu pareja y llévala para que se dé placer con ella en su propio sexo durante 1 minuto. Después, el turno pasa a tu pareja.`,tm:60,done:{turn:'pass'}},
+{id:'p26',t:`Poneos frente a frente y quitaos una prenda el uno al otro, por turnos y sin parar. Condición: ninguna prenda que le quitéis a vuestra pareja puede tocar el suelo; hay que sostenerla como se pueda.
+Quien deje caer primero una prenda de su pareja pierde: pierde el turno y también todas las prendas que su pareja le haya quitado hasta ese momento, que van al montón común de ropa perdida.
+Quien gane recupera el turno y vuelve a ponerse todas las prendas que su pareja le había quitado.
+Ajusta las prendas con + y −.`,tm:60,who:{w:{},l:{}}},
+{id:'p28',t:`Durante 1 minuto, da un beso con lengua a tu pareja en {GC}. Después, vuelves a tirar.`,tm:60,done:{turn:'again'}},
+{id:'p29',t:`Di el alfabeto al revés, de la Z a la A, mientras tu pareja te da placer en el sexo con las manos o la boca, sin quitarte ninguna de las prendas que llevas ahora. Si te equivocas 3 o más veces, el turno pasa a tu pareja.`,win:{ok:{turn:'again'},ko:{turn:'pass'}},lab:['Menos de 3 fallos','3 o más fallos']},
+{id:'p32',t:`Por turnos, desnudaos lanzando las prendas a un cubo o una papelera (o un perchero, como en el vídeo) al otro extremo de la habitación. Hay que encestar 3 prendas. El primero que las encesta gana y recupera el turno; el otro sigue lanzando hasta encestar tres o quedarse desnudo. Al acabar, se recuperan las prendas encestadas y las que han quedado fuera van al montón común de ropa perdida. Ajusta las prendas con + y −.`,vid:[{u:'o16zmp35fq7tqlawe6aqw/Lanzamiento_ropa.mp4?rlkey=hb7l6atk1bz1g857u3mxlmdeo',l:'Ver el vídeo del reto'}],who:{w:{},l:{}}},
+{id:'p37',t:`Tu pareja tiene que beberse un botellín de cerveza mientras le destapas y lames el sexo. No puedes parar hasta que se lo haya bebido. Después, vuelves a tirar por lo bien que lo has hecho.`,done:{turn:'again'}},
+{id:'p38',t:`Escribe 4 partes distintas de tu cuerpo, una en cada papel. Tu pareja escribe 4 acciones (besar, lamer, friccionar, chupar, acariciar…), también una por papel. Elegid sin mirar un papel de cada montón y haced durante 30 segundos la acción que haya salido. Después, el turno pasa a tu pareja.`,tm:30,done:{turn:'pass'}},
+{id:'p39',t:`Tenéis 3 minutos para quitaros el uno al otro el mayor número de prendas. Podéis oponer toda la resistencia que queráis a que os desnude vuestra pareja, siempre que no salgáis de la habitación. Cada uno se queda con las prendas que le haya quitado a su pareja y puede añadirlas a su indumentaria. Ajusta las prendas con + y −.`,tm:180,done:{turn:'pass'}},
+{id:'p43',t:`Destapa por completo el sexo de tu pareja y, con un rotulador lavable, escribe una palabra sobre su piel, lo más cerca de su sexo que puedas. Si la adivina, tu pareja recupera el turno y tú debes borrarla a lametones. Si no la adivina, vuelves a tirar tú.`,win:{ok:{turn:'pass'},ko:{turn:'again'}},lab:['Lo ha adivinado','No lo ha adivinado']},
+{id:'p47',t:`Tumba a tu pareja y que se introduzca 10 garbanzos dentro de su boxer, tanga o braga. Tienes 1 minuto para encontrarlos y sacarlos con la única ayuda de la boca. Si recuperas los 10, mantienes el turno. Si no, pierdes el turno y una prenda por cada garbanzo que no consigas sacar. Tu pareja no puede oponer resistencia.`,tm:60,win:{ok:{turn:'again'},ko:{turn:'pass',askLose:{max:10,label:'¿Cuántos garbanzos no has sacado?'}}},lab:['Los 10 fuera','Me han faltado']},
+{id:'p48',t:`Vais a hacer un 69 muy espacial. Con la ropa que lleváis puesta ahora mismo, cada uno da placer, masajea, mordisquea… durante 1 minuto el sexo de su pareja a través de su ropa, solo con la boca. Si alguno no lleva ropa… eso que gana. Después, vuelves a tirar.`,tm:60,done:{turn:'again'}},
+/* del apartado de cartas sueltas */
+{id:'x01',t:`EL MUNDO AL REVÉS. Intercambiad absolutamente todas vuestras prendas. Todo lo que tú llevas deberá ponérselo tu pareja y viceversa. Continuaréis jugando con el nuevo vestuario durante el resto de la partida, perdiendo y recuperando prendas según las reglas habituales.`,done:{turn:'pass'}},
+{id:'x04',t:`Reparte sobre el sexo de tu pareja 2 cucharadas de algún alimento extensible (Nocilla, Philadelphia, paté, leche condensada, hummus, guacamole, Cola Cao en polvo…) y no dejes de lamerlo hasta que no quede ni gota.`,done:{turn:'pass'}},
+{id:'x06',t:`Sentados uno junto al otro, con los calzoncillos y las bragas bajados, cada uno debe encestar 10 bolas de papel en dos cubos mientras os masturbáis mutuamente. Recupera el turno quien enceste antes las diez bolas. En esta prueba no se pierden prendas.`,who:{w:{},l:{}}},
+{id:'x07',t:`Desnudaos por completo, haced una bola muy grande con todas vuestras prendas y lanzadla a un cubo o papelera al otro extremo de la habitación. Perdéis todas las prendas que no entren; vestíos con las que sí hayáis encestado. Las perdidas van al montón común de ropa perdida, de donde podrán sacarse más adelante. Recupera el turno quien más prendas haya encestado. Ajusta las prendas con + y −.`,who:{w:{},l:{}}},
+{id:'x08',t:`Desnuda la zona del cuerpo de tu pareja comprendida entre el ombligo y las rodillas. Busca, cuenta, lame y besa cada uno de los lunares que encuentres. Tu pareja seguirá jugando con esa zona desnuda durante tantas rondas como lunares hayas contado. Después, vuelves a tirar.`,done:{turn:'again'}},
+{id:'x09',t:`Desnuda la zona del cuerpo de tu pareja comprendida entre el ombligo y el cuello. Busca, cuenta, lame y besa cada uno de los lunares que encuentres. Tu pareja seguirá jugando con esa zona desnuda durante tantas rondas como lunares hayas contado. Después, vuelves a tirar.`,done:{turn:'again'}},
+{id:'x10',t:`Coge una baraja, ábrete de piernas e intenta construir en menos de un minuto un castillo de naipes en el que se sostengan al menos 6 cartas. El inconveniente: mientras lo construyes, tu pareja te come el sexo. Si se sostienen los 6 naipes, mantienes el turno y ganas una prenda. Si no, pierdes el turno y una prenda por cada naipe que no hayas conseguido sostener.`,tm:60,win:{ok:{gain:1,turn:'again'},ko:{turn:'pass',askLose:{max:6,label:'¿Cuántos naipes no se sostienen?'}}},lab:['Se sostienen los 6','No lo he logrado']},
+{id:'x14',t:`Baja al trastero con la ropa que llevas ahora; antes de salir, solo puedes recuperar tu calzado si no lo llevas puesto.
+Allí te quitas tu ropa —que va al montón de prendas perdidas y queda descartada— y eliges solo 2 prendas de la caja de disfraces. DEBES subir y seguir la partida con tu calzado y únicamente esas 2 prendas.
+Ajusta las prendas con + y −.`,done:{turn:'pass'}},
+{id:'x15',t:`Pedid a Siri una canción lenta y bailadla lo más pegados que podáis, con la ropa que llevéis puesta ahora.`,tm:75,done:{turn:'pass'}},
+{id:'x18',t:`Juego del «no te muevas». Dale placer a tu pareja durante un minuto. Si se mueve… pierde una prenda.`,tm:60,win:{ok:{turn:'pass'},ko:{oLose:1,turn:'pass'}},lab:['Ha aguantado quieto','Se ha movido']},
+/* nuevas */
+{id:'n07',t:`Beso de película. Besaos durante 90 segundos con las manos a la espalda, sin tocaros. Si alguno toca al otro, pierde una prenda.`,tm:90,win:{ok:{turn:'pass'},ko:{lose:1,turn:'pass'}},lab:['Aguantamos','Se me han escapado las manos']},
+{id:'pn1',t:`Sin dudar: ¿cuál fue la primera prenda que perdió tu pareja en la partida? Tienes 15 segundos. Si no lo recuerdas, pierdes 1 prenda, que va al montón común de ropa perdida.`,tm:15,win:{ok:{turn:'pass'},ko:{lose:1,turn:'pass'}},lab:['Lo he recordado','No lo recuerdo']},
+{id:'pn2',t:`Misión relámpago. Tienes 45 segundos para quitarle a tu pareja una prenda usando solo tu boca. Tu pareja debe quedarse quieta, sin oponer resistencia. No se puede salir de la habitación. Si lo consigues, tu pareja pierde la prenda y mantienes el turno; si no, el turno pasa a tu pareja.`,tm:45,win:{ok:{oLose:1,turn:'again'},ko:{turn:'pass'}},lab:['Lo he conseguido','No lo he conseguido']},
+{id:'pn3',t:`Misión relámpago. Tienes 30 segundos para quitarle a tu pareja una prenda usando solo una mano, mientras ella o él intenta evitarlo sin usar las manos. No se puede salir de la habitación. Si lo consigues, tu pareja pierde la prenda y mantienes el turno; si no, el turno pasa a tu pareja.`,tm:30,win:{ok:{oLose:1,turn:'again'},ko:{turn:'pass'}},lab:['Lo he conseguido','No lo he conseguido']},
+{id:'pn4',im:['bicicleta'],t:`La bicicleta. Ella se tumba sobre la mesa boca arriba y coloca una pierna en el hombro de su pareja; la otra pierna puede quedar colgando o apoyarse en la cintura de la otra persona.
+`+EST,tm:60,opts:EST_OPTS},
+{id:'pn5',im:['misionero','factorx'],t:`De la montura al Factor X (45 s). Empezad en la postura de la primera imagen (ella arriba y él tumbado debajo), con penetración. Tenéis 45 segundos para pasar a la segunda postura (ella abajo y él tumbado encima) sin perder la penetración en ningún momento.
+• Si perdéis la penetración, os pasáis de tiempo o alguien se rinde antes: cada uno pierde 1 prenda, que va al montón común.
+• Si completáis el cambio a tiempo y sin perder la penetración: cada uno coge 1 prenda del montón, sin mirar, y se la pone.`,tm:45,win:{ok:{gain:1,oGain:1,turn:'pass'},ko:{lose:1,oLose:1,turn:'pass'}},lab:['Cambio completado','No lo hemos conseguido']},
+{id:'pn6',t:`Sujeción y robo. Sujeta con una mano, firmemente, el sexo de tu pareja. Tienes 45 segundos para quitarle 1 prenda con la otra mano y mandarla al montón común antes de que acabe el tiempo. Si lo consigues a tiempo, tu pareja pierde esa prenda; si resiste los 45 segundos sin que se la quites, pierdes 1 prenda tú.`,tm:45,win:{ok:{oLose:1,turn:'pass'},ko:{lose:1,turn:'pass'}},lab:['Se la he quitado','Ha resistido']},
+{id:'pn7',t:`El duelo del 69. Elegid cuántas prendas apostáis (mínimo 1, máximo todo lo que llevéis). Colocaos en la postura del 69 y daos sexo oral a la vez, con el objetivo de aguantar sin correros.
+• Quien pida parar antes de correrse pierde las prendas apostadas, que van al montón común, y su rival coge una de ellas y se la pone.
+• Quien se corra pierde la partida, según el modo elegido (paga el premio o se hace la pausa).
+Marca abajo cómo ha terminado.`,opts:[{l:(m,t)=>`Ha pedido parar ${m.name}`,e:{askLose:{max:20,label:'¿Cuántas prendas se habían apostado?'},oGain:1,turn:'pass'}},{l:(m,t)=>`Ha pedido parar ${t.name}`,e:{askLose:{max:20,label:'¿Cuántas prendas se habían apostado?',who:'o'},gain:1,turn:'pass'}},{l:'Alguien se ha corrido…',cum:1}]},
+{id:'pn8',im:['cuatropatas'],t:`Estatua a cuatro patas. `+EST,tm:60,opts:EST_OPTS},
+{id:'pn9',im:['isla'],t:`La isla. `+EST,tm:60,opts:EST_OPTS},
+{id:'pn10',im:['arana'],t:`La araña. Colocaos en la postura de la araña (frente a frente, rodillas flexionadas, con las piernas de él entrelazadas con las de ella por encima, y apoyados hacia atrás con los brazos) e iniciad la penetración. Tenéis 2 minutos y 30 segundos para desplazaros de un extremo a otro de la habitación, impulsándoos principalmente con manos y brazos, sin perder la penetración en ningún momento.
+• Si se sale la penetración: volvéis a empezar desde el punto de partida (dentro del mismo tiempo).
+• Si lo lográis a tiempo: recupera el turno quien tenga menos prendas puestas (si empatáis, decide quien ha robado la carta).
+• Si se agota el tiempo o no lo lográis: cada uno pierde 1 prenda, que va al montón común.`,tm:150,win:{ok:{fewer:'turn'},ko:{lose:1,oLose:1,turn:'pass'}},lab:['Lo hemos logrado','No lo hemos logrado']},
+{id:'pn11',im:['carretilla'],t:`La carretilla. Colocaos en la postura de la carretilla: ella apoyada con las manos en el suelo y él de pie, sujetándole las piernas, e iniciad la penetración. Tenéis 2 minutos y 30 segundos para desplazaros de un extremo a otro de la habitación, avanzando juntos, sin perder la penetración en ningún momento.
+• Si se sale la penetración: volvéis a empezar desde el punto de partida (dentro del mismo tiempo).
+• Si lo lográis a tiempo: recupera el turno quien tenga menos prendas puestas (si empatáis, decide quien ha robado la carta).
+• Si se agota el tiempo o no lo lográis: cada uno pierde 1 prenda, que va al montón común.`,tm:150,win:{ok:{fewer:'turn'},ko:{lose:1,oLose:1,turn:'pass'}},lab:['Lo hemos logrado','No lo hemos logrado']},
+{id:'pn12',vid:[{u:'gznp5l3642jziqyw5j1kp/prenda.mp4?rlkey=yds1bd96exvb0evfqggss9r22',l:'Ver el vídeo del juego'}],t:`Duelo en la alfombra. Delimitad un espacio reducido del que no podréis salir (una alfombra, por ejemplo). Cada uno elige de antemano 1 prenda de su pareja como objetivo, y tenéis 45 segundos para intentar quitársela antes de que acabe el tiempo. Podéis haceros una idea del juego viendo el vídeo.
+• Si lo logras a tiempo: te quedas con esa prenda.
+• Si nadie lo logra en los 45 segundos: ambos perdéis la prenda elegida, que va al montón común.`,tm:45,opts:[{l:(m,t)=>`${m.name} se la ha quitado a ${t.name}`,e:{oTake:1,turn:'pass'}},{l:(m,t)=>`${t.name} se la ha quitado a ${m.name}`,e:{take:1,turn:'pass'}},{l:'Los dos lo han logrado',e:{take:1,oTake:1,turn:'pass'}},{l:'Nadie lo ha logrado',e:{lose:1,oLose:1,turn:'pass'}}]},
+{id:'pn13',t:`Abdominales. Con la ropa que lleváis puesta, realizad el ejercicio que muestra el vídeo durante 40 segundos. Si os caéis o cedéis antes de tiempo, cada uno pierde 1 prenda, que va al montón común. Si aguantáis los 40 segundos, cada uno recupera 1 prenda del montón, sin mirar, y se la pone.`,vid:[{u:'c1mjd1v8ywdzlncw4n2ag/abdominales.mp4?rlkey=8cbch6l0df0ay7owxznkic125',l:'Ver el ejercicio'}],tm:40,win:{ok:{gain:1,oGain:1,turn:'pass'},ko:{lose:1,oLose:1,turn:'pass'}},lab:['Hemos aguantado','Hemos cedido']},
+{id:'pn14',t:`Fondos. Con la ropa que lleváis puesta, realizad el ejercicio que muestra el vídeo durante 40 segundos. Si os caéis o cedéis antes de tiempo, cada uno pierde 1 prenda, que va al montón común. Si aguantáis los 40 segundos, cada uno recupera 1 prenda del montón, sin mirar, y se la pone.`,vid:[{u:'v4egppjdgcx7dgymlv2ww/Fondos.mp4?rlkey=jybfqnv4qd6c1p0fmzfatrfvj',l:'Ver el ejercicio'}],tm:40,win:{ok:{gain:1,oGain:1,turn:'pass'},ko:{lose:1,oLose:1,turn:'pass'}},lab:['Hemos aguantado','Hemos cedido']},
+{id:'pn15',t:`Acrobacia. Con la ropa que lleváis puesta, realizad el ejercicio que muestra el vídeo durante 40 segundos. Si os caéis o cedéis antes de tiempo, cada uno pierde 1 prenda, que va al montón común. Si aguantáis los 40 segundos, cada uno recupera 1 prenda del montón, sin mirar, y se la pone.`,vid:[{u:'kg4jk8sw1rdhifg7qpp17/Acrobacia.mp4?rlkey=k6l97jtb1bg0xcd3moihf2xv3',l:'Ver el ejercicio'}],tm:40,win:{ok:{gain:1,oGain:1,turn:'pass'},ko:{lose:1,oLose:1,turn:'pass'}},lab:['Hemos aguantado','Hemos cedido']}
+];
+
+const LOOK_T=`Cambio de look. Tu pareja te ayudará a vestirte lo más fielmente posible al personaje que aparece en la imagen. Jugarás con ese look el resto de partida, perdiendo/ganando las prendas que el juego te diga. Una vez tengas tu nueva indumentaria, vuelves a tirar.
+Ajusta las prendas con + y −.`;
+D.suerte=[
+{id:'s03',t:`Lanza el dado y despójate de tantas prendas como puntuación obtengas. Además, pierdes el turno. Las prendas que pierdas van al montón común de ropa perdida, de donde podrán sacarse más adelante.`,dice:'fx',fxT:r=>`Pierdes ${r} prenda${r>1?'s':''} y pasa el turno.`,done:r=>({lose:r,turn:'pass'})},
+{id:'s07',t:`Desvestíos y haced una cadena con toda la ropa que llevéis ahora, anudándola como buenamente podáis. Extendedla en el suelo para ver quién la tiene más larga. Quien gane recupera toda su ropa y el turno. Quien tenga la cadena más corta pierde todas las prendas excepto 2, las que el ganador considere oportuno; el resto van al montón común de ropa perdida.`,who:{w:{gainAll:1},l:{loseAllBut:2}}},
+{id:'s13',t:LOOK_T,look:{f:'e9yd6j0czm9448p24tlx5/_Sharon_Stone.mp4?rlkey=ww44itxvqwxdfo5hc6mauiljo',m:'g2oaof73bmfq5e4j1p4li/_Jack_Lemon.mp4?rlkey=bate9126lhlsyt80eviusvxux'},done:{turn:'again'}},
+{id:'s17',t:`Desnudo y prestado. Te quitas todo lo que llevas puesto ahora mismo: va directo fuera de la partida y no se puede utilizar nunca más. A cambio, te haces con toda la ropa que ha perdido tu pareja hasta ahora, pero solo conservas lo que logres ponerte encima.
+• Lo que no te quepa o decidas no ponerte se pierde para siempre en esta partida.
+• Ni tu ropa descartada ni lo que rechaces vuelve a entrar en juego.
+• Ajusta las prendas con + y −.`,done:{turn:'pass'}},
+{id:'s19',t:`Toca cambio de habitación. Debéis seguir jugando en otra habitación distinta. Antes de salir, cada uno deja una prenda en esta, y no podréis volver a pasar por aquí. Después, el turno pasa a tu pareja.`,done:{lose:1,oLose:1,turn:'pass'}},
+{id:'s27',t:`Reto challenge de outfits. Intercambiad por completo toda vuestra ropa y haced un vídeo parecido. Seguiréis jugando con el nuevo outfit.`,vid:[{u:'5mhaddllk3gx2zdqajvcy/Cambio_Outfits.mp4?rlkey=0o6n8p5jzph1ayjriri3ebaxt',l:'Ver el vídeo del reto'}],done:{turn:'pass'}},
+{id:'s33',t:`Tu pareja retrocede 10 casillas, mientras que tú sacas sin mirar dos prendas del montón de ropa perdida y te las pones. Después, vuelves a tirar.`,done:{oMove:-10,gain:2,turn:'again'}},
+{id:'s35',t:`Sacas sin mirar dos prendas del montón de ropa perdida y te las pones, mientras que tu pareja retrocede 5 casillas. Después, vuelves a tirar.`,done:{oMove:-5,gain:2,turn:'again'}},
+{id:'s40',t:`Sacas sin mirar dos prendas del montón de ropa perdida y te las pones, mientras que tu pareja retrocede 7 casillas. Después, vuelves a tirar.`,done:{oMove:-7,gain:2,turn:'again'}},
+{id:'s44',t:`Tu pareja debe darte una de sus prendas, y tú debes ponértela. Después, vuelves a tirar.`,done:{turn:'again'}},
+{id:'s49',t:`Sacas sin mirar dos prendas del montón de ropa perdida y te las pones, mientras que tu pareja retrocede 5 casillas. Después, vuelves a tirar.`,done:{oMove:-5,gain:2,turn:'again'}},
+{id:'sx2',t:`Solo puedes llevar 4 prendas, y 2 de ellas deben ser unas botas.`,done:{capWorn:4,turn:'pass'}},
+{id:'sx3',t:`Elige una de tus prendas y pónsela a tu pareja. Deberá jugar con ella puesta hasta que la pierda o alguna otra carta le haga deshacerse de ella. Después, vuelves a tirar.`,done:{turn:'again'}},
+{id:'sx4',t:`Elige dos prendas de tu pareja y quítaselas sensualmente. Van al montón común de ropa perdida. Después, vuelves a tirar.`,done:{oLose:2,turn:'again'}},
+{id:'ns1',t:`Tu pareja te quita con los dientes una prenda a su elección. Después, vuelves a tirar.`,done:{lose:1,turn:'again'}},
+{id:'ns2',t:`Intercambiad vuestras posiciones en el tablero. Después, el turno pasa a tu pareja.`,done:{swap:1,turn:'pass'}},
+{id:'ns3',t:`Eliges una prenda de tu pareja y se la quita ahora mismo, delante de ti y sin prisa. La prenda se pierde y va al montón común de ropa perdida. Después, vuelves a tirar.`,done:{oLose:1,turn:'again'}},
+{id:'ns5',t:`Atajo. Avanzas 4 casillas, pero tu pareja elige una prenda tuya que se va al montón común de ropa perdida.`,done:{move:4,lose:1,turn:'pass'}},
+{id:'ns6',t:`Doble o nada. Lanza el dado: si sale par, sacas 2 prendas del montón de ropa perdida y vuelves a tirar; si sale impar, pierdes 2 prendas y pasa el turno.`,dice:'fx',fxT:r=>r%2===0?'Par: sacas 2 prendas del montón de ropa perdida y vuelves a tirar.':'Impar: pierdes 2 prendas y pasa el turno.',done:r=>r%2===0?{gain:2,turn:'again'}:{lose:2,turn:'pass'}},
+{id:'ns7',t:`Comodín. Recuperas una vida extra (hasta un máximo de 2). Después, vuelves a tirar.`,done:{life:1,turn:'again'}},
+{id:'ns8',t:`Resbalón. Retrocedes 3 casillas, pero sacas sin mirar una prenda del montón de ropa perdida. Después, el turno pasa a tu pareja.`,done:{move:-3,gain:1,turn:'pass'}},
+{id:'ns9',t:`Impulso. Tu pareja te da un beso largo y avanzas 2 casillas. Después, vuelves a tirar.`,done:{move:2,turn:'again'}},
+{id:'ns10',t:`Equilibrio. Cada uno elige una prenda del otro y se la quita. Después, el turno pasa a tu pareja.`,done:{lose:1,oLose:1,turn:'pass'}},
+{id:'nl1',t:LOOK_T,look:{f:'7void2822y6wa83z486xy/_Mila_Jovovich.mp4?rlkey=b5zplhpydj0o8bhg2o4g2a6d0',m:'qn46p4qlhf4brzn2dfs2d/_Freddy_Mercury.mp4?rlkey=w84gsafq658ik9lhtvlcknxwq'},done:{turn:'again'}},
+{id:'nl2',t:LOOK_T,look:{f:'dsx1j8zgcta12eis9hvy7/_Marilyn_Monroe.mp4?rlkey=m2ibe54l7ad44vdlb9lvussdh',m:'llybveur69cz46u85678j/_Brad_Pitt.mp4?rlkey=wd6fm6mhamc18rqix36est58d'},done:{turn:'again'}},
+{id:'nl3',t:LOOK_T,look:{f:'mqe844h1a5endm6fh0iy5/_Karen_Gillan.mp4?rlkey=hkirlm3uzias6osoq9nx83cil',m:'4rb8cyfxtvsentxl8n6g2/_Borat.mp4?rlkey=y5enpsm5iig10mm132lm35ecx'},done:{turn:'again'}},
+{id:'ns11',t:`Protección. Elige una de las prendas que llevas puesta. Queda protegida durante las próximas cinco rondas. Nadie podrá quitártela, ni siquiera una prueba que te obligue a desvestirte.`,done:{prot:5,turn:'pass'}},
+{id:'ns12',t:`EL REY DEL ARMARIO. Saca sin mirar una prenda del montón común de ropa perdida y póntela. No importa de quién fuera originalmente. Después, vuelves a tirar.`,done:{gain:1,turn:'again'}},
+{id:'ns13',t:`PROHIBIDO HABLAR. Durante las próximas tres rondas no podrás hablar. Tendrás que comunicarte mediante gestos. Si pronuncias una sola palabra, pierdes una prenda.`,done:{mute:3,turn:'pass'}},
+{id:'ns14',t:`EL TIEMPO SE DETIENE. En la siguiente ronda no puedes perder ninguna prenda. Las pruebas que impliquen perder ropa quedan suspendidas para ti, pero puedes seguir participando.`,done:{noloss:1,turn:'pass'}},
+{id:'ns15',t:`HECHIZO DE VESTUARIO. Quítate la prenda más alta que lleves puesta (la más cercana a tu cabeza), que irá a parar al montón común de ropa perdida. A cambio, coge otra prenda del montón, sin mirar, y póntela. Después, el turno pasa a tu pareja.`,done:{lose:1,gain:1,turn:'pass'}},
+{id:'ns16',t:`REMONTADA. Quien tenga menos prendas puestas en este momento (si empatáis, tú) coge 1 prenda del montón de ropa perdida, sin mirar, y se la pone. Además, recupera el turno.`,done:{fewer:'draw'}},
+];
+
+const CINE=m=>`¡Ojo antes de darle al play! Ved el vídeo entero y comprobad que no olvidáis vestiros con todas las prendas que aparecen, para ser lo más fieles posible a cómo visten el chico y la chica.
+• Ropa anterior: todo lo que llevabais puesto hasta ahora pasa al montón común de prendas perdidas y queda fuera del juego.
+• Caracterización: vestíos lo más fielmente posible como los personajes del vídeo (si alguno apenas sale o no requiere cambio, puede conservar lo que lleva).
+• Interpretación: tenéis ${m} para meteros en el papel e interpretar la escena sin cortaros. A partir de ahí, seguís jugando con la ropa con la que hayáis interpretado la escena.`;
+D.cine=[
+{id:'c06',t:CINE('3 minutos'),tm:180,dice:'scene',done:{turn:'pass'}},
+{id:'c11',t:CINE('3 minutos'),tm:180,dice:'scene',done:{turn:'pass'}},
+{id:'c18',t:CINE('1 minuto'),tm:60,dice:'scene',done:{turn:'pass'}},
+{id:'c24',t:CINE('3 minutos'),tm:180,dice:'scene',done:{turn:'pass'}},
+{id:'c30',t:CINE('3 minutos'),tm:180,dice:'scene',done:{turn:'pass'}},
+{id:'c36',t:CINE('3 minutos'),tm:180,dice:'scene',done:{turn:'pass'}},
+{id:'c41',t:CINE('3 minutos como mínimo'),tm:180,dice:'scene',done:{turn:'pass'}},
+{id:'c46',t:CINE('3 minutos'),tm:180,dice:'scene',done:{turn:'pass'}}
+];
+
+const POS_T=`Pon el cronómetro y practicad durante un minuto la postura que os ha tocado al azar. Al terminar, recupera el turno: <b>{TURNW}</b>. Perderéis toda la ropa que os quitéis para practicar esta postura.`;
+const POS_W=`Pon el cronómetro y practicad durante un minuto la postura que os ha tocado al azar. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`;
+D.postura=[
+{id:'po1',img:'A',t:POS_T,tm:60,dice:'pos',done:r=>({turnTo:r<=3?0:1})},
+{id:'po2',img:'B',t:POS_W,tm:60,dice:'pos',who:{w:{},l:{}}},
+{id:'po3',img:'C',t:POS_T,tm:60,dice:'pos',done:r=>({turnTo:r<=3?0:1})},
+{id:'po4',img:'D',t:POS_W+` Si uno de los dos se corre, pierde la partida.`,tm:60,dice:'pos',who:{w:{},l:{}},cum:1},
+{id:'po5',im:['portatil'],t:`El portátil. Esta postura empieza con una silla: uno sentado y la otra sobre él, mirándole a los ojos. Cuando estéis preparados, ella sube las piernas hasta los hombros de él y se agarra fuerte a su cuello para no caerse hacia atrás.
+`+`Pon el cronómetro y practicad durante un minuto esta postura. Recupera el turno quien tenga menos prendas puestas (si empatáis, decide quien ha robado la carta). Perderéis toda la ropa que os quitéis para practicarla.`,tm:60,done:{fewer:'turn'}},
+{id:'po6',im:['delfin'],t:`El delfín. Ella se estira boca arriba en la cama, mientras él se acerca de rodillas entre sus piernas, que quedan abiertas. Entonces él agarra bien sus piernas a la altura de las rodillas y las eleva hasta su cintura, mientras ella mantiene el equilibrio con los codos sobre la cama (o donde estéis) y la espalda en arco.
+`+`Pon el cronómetro y practicad durante un minuto esta postura. Recupera el turno quien tenga menos prendas puestas (si empatáis, decide quien ha robado la carta). Perderéis toda la ropa que os quitéis para practicarla.`,tm:60,done:{fewer:'turn'}},
+{id:'po7',im:['acrobata'],t:`El acróbata. Una postura no demasiado compleja, pero con sus retos: sobre todo, que ella mantenga el equilibrio y se lo pase bien mientras él mira y disfruta. Él se sienta en la cama (apoyado en el cabecero o solo con los brazos) y ella se coloca con los brazos como apoyo atrás y las piernas elevadas hasta los hombros de su pareja, buscando la posición que facilite la penetración. Ella lleva el movimiento mientras intenta no perder el equilibrio; él puede echarle una mano.
+`+`Pon el cronómetro y practicad durante un minuto esta postura. Recupera el turno quien tenga menos prendas puestas (si empatáis, decide quien ha robado la carta). Perderéis toda la ropa que os quitéis para practicarla.`,tm:60,done:{fewer:'turn'}},
+{id:'po8',im:['estandarte'],t:`Estandarte. Quien haya caído en la casilla se coloca de pie y su pareja se arrodilla frente a esa persona. La persona en pie recibe sexo oral con una de sus piernas sobre el hombro de su pareja arrodillada, rodeando todo lo posible su cabeza. Al terminar, recupera el turno quien haya estado arrodillado. Perderéis toda la ropa que os quitéis para practicar esta postura.`,done:{turn:'pass'}},
+{id:'po9',im:['vaquera'],t:`La vaquera invertida. Pon el cronómetro y practicad durante un minuto esta postura. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po10',im:['trono'],t:`El trono. Él se sienta y ella se sienta encima, de espaldas a él. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po11',im:['caracol'],t:`El caracol. Ella, tumbada boca arriba, coloca sus piernas sobre los hombros de su pareja, que la penetra desde esa posición apoyando las manos en la cama. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po12',im:['loto'],t:`La flor de loto. Él se sienta en posición de meditar, con las rodillas bien dobladas, y entonces ella se coloca encima, rodeándole con sus piernas y creando un encaje perfecto. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po13',im:['cascada'],t:`La cascada. Él se sienta en la silla mientras ella se pone a horcajadas encima de él. Podéis empezar la penetración en ese momento y, cuando estéis preparados, ella echa la cabeza hacia atrás hasta llegar al suelo, donde la espera un cojín para que repose la cabeza. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po14',im:['cabecero'],t:`El cabecero. Quien tenga más prendas se tumba boca arriba en la cama mientras la otra persona coloca sus partes íntimas directamente en su boca. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po15',im:['trapecista'],t:`El trapecista. Desde el suelo, ella levanta las piernas y la espalda. La idea es que sus piernas se mantengan en una posición horizontal, con los pies a los lados de su cabeza, dejando así por arriba una vía de entrada para sus partes más íntimas. Recupera el turno quien haya tenido la cabeza más cerca del suelo. Perderéis toda la ropa que os quitéis para practicar esta postura.`,tm:60,who:{w:{},l:{}}},
+{id:'po16',im:['acrobatico'],t:`El 69 acrobático. Él se sienta en la silla y ella se coloca encima, boca abajo, encajando con la mayor gracia posible la postura del 69. Aseguraos de encontrar la posición más cómoda para ambos antes de poneros al lío. Recupera el turno quien tenga menos prendas puestas (si empatáis, decide quien ha robado la carta). Perderéis toda la ropa que os quitéis para practicar esta postura.`,done:{fewer:'turn'}}
+];
+
+D.escalera=[
+{id:'esc10',ladder:1,from:10,to:25,t:`Ascensor hacia arriba. Subes de la casilla 10 a la 25 (avanzas 15 casillas), pero pagas el viaje: pierdes una prenda, la que tu pareja decida.`,btn:'Subir a la 25',done:{lose:1,moveTo:25,turn:'pass'}},
+{id:'esc20',ladder:1,from:20,to:15,t:`Ascensor hacia abajo. Bajas de la casilla 20 a la 15 (retrocedes 5 casillas), pero a cambio recuperas una prenda, que sacas sin mirar del montón de ropa perdida.`,btn:'Bajar a la 15',done:{gain:1,moveTo:15,turn:'pass'}},
+{id:'esc31',ladder:1,from:31,to:35,t:`Ascensor hacia arriba. Subes de la casilla 31 a la 35 (avanzas 4 casillas), pero pagas el viaje: pierdes una prenda, la que tu pareja decida.`,btn:'Subir a la 35',done:{lose:1,moveTo:35,turn:'pass'}},
+{id:'esc42',ladder:1,from:42,to:26,t:`Ascensor hacia abajo. Bajas de la casilla 42 a la 26 (retrocedes 16 casillas), pero a cambio recuperas una prenda, que sacas sin mirar del montón de ropa perdida.`,btn:'Bajar a la 26',done:{gain:1,moveTo:26,turn:'pass'}}
+];
+D.final=[{id:'f50',final:1,t:`Última casilla. Vale todo: daos placer el uno al otro a máxima velocidad. Quien acabe antes, pierde. Y quien pierde debe practicar sexo oral a quien todavía no ha terminado.`}];
+
+const LOOK={f:['Milla Jovovich (Resident Evil)','Marilyn Monroe (La tentación vive arriba)','Angelina Jolie (Tomb Raider)','Jane Fonda (Barbarella)','Jamie Lee Curtis (Mentiras verdaderas)','Karen Gillan (Jumanji)'],
+m:['Jack Lemmon (Con faldas y a lo loco)','Sacha Baron Cohen (Borat)','Freddie Mercury (I want to break free)','Brad Pitt (Troya)','Tom Cruise (Risky Business)','Chris Hemsworth (Thor)']}; /* los dos últimos de él los he propuesto yo */
+const COSTUME={f:['Sandra Bullock (Miss agente especial)','Sharon Stone (Instinto básico)','Julia Roberts (Pretty Woman)','Demi Moore (Striptease)','Mila Kunis (Amigos con beneficios)','Natalie Portman (Closer)','Jennifer Aniston (Cómo acabar con tu jefe)','Jessica Alba (Sin City)','Salma Hayek (Abierto hasta el amanecer)','Lindsay Lohan (I Know Who Killed Me)','Penélope Cruz (Jamón, jamón)','Keira Knightley (Expiación)'],
+m:['Ryan Gosling (Barbie)','Chris Hemsworth (Thor)','Tom Cruise (Risky Business)','John Goodman (Los Picapiedra)','Ben Stiller (Zoolander)','Errol Flynn (Robin Hood)','Kirk Douglas (Espartaco)']};
+
+/* ---------- estado ---------- */
+let S=load();
+let busy=false, shownKey=null, tmr=null, tLeft=0, tTotal=0, AC=null;
+const vis=[0,0];
+
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1&&Array.isArray(j.p)||j&&j.phase==='setup')return j}catch(e){}return{v:1,phase:'setup'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function card(){const c=S.cur;if(!c)return null;return D[c.deck].find(x=>x.id===c.id)||null}
+
+/* ---------- textos ---------- */
+function T(txt){const me=S.p[S.turn],ot=S.p[1-S.turn];const c=S.cur||{};
+return txt.replace(/\{SEXO\}/g,me.g==='m'?'pene':'vagina').replace(/\{GC\}/g,ot.g==='m'?'el glande':'el clítoris').replace(/\{LA\}/g,ot.g==='m'?'lo':'la').replace(/\{TURNW\}/g,esc(S.p[(c.roll||1)<=3?0:1].name)).replace(/\n/g,'<br>')}
+const plural=n=>n+' prenda'+(n>1?'s':'');
+function core(e,a,o){const A=esc(S.p[a].name),B=esc(S.p[o].name),out=[];
+if(e.lose)out.push(`${A} pierde ${plural(e.lose)}`);if(e.gain)out.push(`${A} recupera ${plural(e.gain)}`);
+if(e.gainAll)out.push(`${A} recupera toda su ropa`);if(e.loseAllBut!=null)out.push(`${A} pierde todas menos ${e.loseAllBut}`);
+if(e.capWorn!=null)out.push(`${A} se queda con ${e.capWorn} prendas`);
+if(e.oLose)out.push(`${B} pierde ${plural(e.oLose)}`);if(e.oLoseAll)out.push(`${B} pierde todas sus prendas`);if(e.setWorn!=null)out.push(`${A} deja su ropa en el montón y pasa a llevar ${e.setWorn} prendas`);if(e.take)out.push(`${A} pierde una prenda (se la queda su pareja)`);if(e.oTake)out.push(`${B} pierde una prenda (se la queda su pareja)`);if(e.oGain)out.push(`${B} recupera ${plural(e.oGain)}`);
+if(e.move)out.push(`${A} ${e.move>0?'avanza':'retrocede'} ${Math.abs(e.move)} casillas`);
+if(e.oMove)out.push(`${B} ${e.oMove>0?'avanza':'retrocede'} ${Math.abs(e.oMove)} casillas`);
+if(e.swap)out.push('Intercambiáis las posiciones');if(e.life)out.push(`${A} recupera una vida extra`);if(e.prot)out.push(`${A} protege una prenda ${e.prot} rondas`);if(e.mute)out.push(`${A} no puede hablar ${e.mute} rondas`);if(e.noloss)out.push(`${A} no puede perder prendas la próxima ronda`);if(e.askLose)out.push('pierdes prendas según lo que falte');
+return out}
+function nextOf(e,a,o){return e.turnTo!=null?e.turnTo:(e.turn==='again'?a:o)}
+function turnLine(nx,a){return nx===a?`${esc(S.p[a].name)} vuelve a tirar`:`turno de ${esc(S.p[nx].name)}`}
+function expand(e,a){if(!e||!e.fewer)return e;const o=1-a,t=S.p[o].worn<S.p[a].worn?o:a,r=Object.assign({},e);delete r.fewer;if(e.fewer==='turn')r.turnTo=t;else if(t===a){r.gain=(r.gain||0)+1;r.turn='again'}else{r.oGain=(r.oGain||0)+1;r.turn='pass'}return r}
+function fx(e,a,o){e=expand(e,a);return core(e,a,o).concat([turnLine(nextOf(e,a,o),a)])}
+
+/* ---------- efectos ---------- */
+function loseN(p,n){if(p.noloss>0)return;const fl=p.prot>0?1:0,k=Math.min(n,Math.max(p.worn-fl,0));p.worn-=k;p.pile+=k}
+function drawPile(P,Q,n){for(let i=0;i<n;i++){const t=P.pile+Q.pile;if(!t)break;if(rnd(t)<P.pile)P.pile--;else Q.pile--;P.worn++}}
+function takeN(p,n){if(p.noloss>0)return;const k=Math.min(n,Math.max(p.worn-(p.prot>0?1:0),0));p.worn-=k}
+function gainN(p,n){const k=Math.min(n,p.pile);p.pile-=k;p.worn+=k}
+function clampPos(n){return Math.max(0,Math.min(49,n))}
+function apply(e,a,o){const P=S.p[a],Q=S.p[o];
+if(e.lose)loseN(P,e.lose);if(e.gain)drawPile(P,Q,e.gain);if(e.oLose)loseN(Q,e.oLose);if(e.oLoseAll)loseN(Q,Q.worn);if(e.take)takeN(P,e.take);if(e.setWorn!=null){P.pile+=P.worn;P.worn=e.setWorn}if(e.oTake)takeN(Q,e.oTake);if(e.oGain)drawPile(Q,P,e.oGain);if(e.prot&&P.worn>0)P.prot=e.prot+1;if(e.mute)P.mute=e.mute+1;if(e.noloss)P.noloss=2;
+if(e.gainAll)gainN(P,99);if(e.loseAllBut!=null)loseN(P,Math.max(P.worn-e.loseAllBut,0));
+if(e.capWorn!=null&&P.worn>e.capWorn)loseN(P,P.worn-e.capWorn);
+if(e.move)P.pos=clampPos(P.pos+e.move);if(e.oMove)Q.pos=clampPos(Q.pos+e.oMove);
+if(e.moveTo!=null)P.pos=e.moveTo;
+if(e.swap){const t=P.pos;P.pos=Q.pos;Q.pos=t}
+if(e.life)P.lives=Math.min(2,P.lives+e.life);
+if(e.note)S.pending.push(e.note)}
+
+/* ---------- mazos ---------- */
+function draw(ty){const ids=D[ty].map(c=>c.id);S.decks=S.decks||{};let q=(S.decks[ty]||[]).filter(id=>ids.includes(id));
+if(!q.length)q=shuffle(ids.slice());const id=q.pop();S.decks[ty]=q;return D[ty].find(c=>c.id===id)}
+
+/* ---------- dado ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function setFace(el,n){if(!n){el.className=el.className.replace(/\bq\b/,'').trim()+' q';el.innerHTML='?';return}
+el.classList.remove('q');let h='';for(let i=0;i<9;i++)h+=`<i class="${PIPS[n].includes(i)?'on':''}"></i>`;el.innerHTML=h}
+function rollAnim(el,final){return new Promise(res=>{el.classList.add('rolling');let k=0;const iv=setInterval(()=>{setFace(el,die());if(++k>=9){clearInterval(iv);setFace(el,final);el.classList.remove('rolling');res()}},85)})}
+
+/* ---------- tokens ---------- */
+function cellEl(n){return n===0?$('#startCell'):$('#c'+n)}
+function placeAll(){for(let i=0;i<2;i++){const pos=vis[i],el=cellEl(pos),t=$('#tok'+i);if(!el||!el.offsetWidth)continue;const same=vis[0]===vis[1];let x,y;
+if(pos===0){x=el.offsetLeft+el.offsetWidth*(i?0.7:0.3);y=el.offsetTop+el.offsetHeight/2}
+else{x=el.offsetLeft+el.offsetWidth/2+(same?(i?1:-1)*el.offsetWidth*0.26:0);y=el.offsetTop+el.offsetHeight/2+(same?(i?1:-1)*el.offsetHeight*0.12:0)}
+t.style.left=x+'px';t.style.top=y+'px'}}
+function focusTok(i){try{$('#tok'+i).scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+async function walk(i,from,to){for(let k=from+1;k<=to;k++){vis[i]=k;placeAll();await sleep(230)}focusTok(i)}
+function syncVis(){let moved=-1;for(let i=0;i<2;i++)if(vis[i]!==S.p[i].pos){vis[i]=S.p[i].pos;moved=i}placeAll();if(moved>=0)setTimeout(()=>focusTok(moved),300)}
+
+/* ---------- partida ---------- */
+function startGame(){
+const n0=($('#n0').value.trim()||'Él').slice(0,14),n1=($('#n1').value.trim()||'Ella').slice(0,14);
+const clo=+$('#cloN').textContent;
+S={v:1,phase:'rolloff',mode:+document.querySelector('input[name=mode]:checked').value,prize:$('#prize').value.trim()||'Lo que acordéis',
+p:[{name:n0,g:'m',pos:0,worn:clo,pile:0,lives:2},{name:n1,g:'f',pos:0,worn:clo,pile:0,lives:2}],
+turn:0,ro:[null,null],decks:{},pending:[],last:'',cur:null,over:null,paused:null,arrived:null};
+vis[0]=0;vis[1]=0;shownKey=null;save();render();window.scrollTo(0,0)}
+
+function openFinal(){if(S.arrived==null)S.arrived=S.turn;S.cur={deck:'final',id:'f50',roll:null,pick:null,ask:null};S.phase='card';save();render()}
+function checkFinal(){const i=S.p.findIndex(p=>p.pos>=50);if(i>=0&&S.phase!=='over'){S.turn=i;openFinal();return true}return false}
+function autoRoll(c){const cur=S.cur;if(!cur||cur.roll!=null)return;
+if(c.dice==='pos')cur.roll=die();
+else if(c.dice==='scene'){S.vdeck=(S.vdeck||[]).filter(n=>n>=1&&n<=VIDEOS.length);if(!S.vdeck.length)S.vdeck=shuffle(VIDEOS.map((_,i)=>i+1));cur.roll=S.vdeck.pop()}}
+function land(){const p=S.p[S.turn],n=p.pos;
+if(n>=50){openFinal();return}
+const ty=TYPE[n];
+if(ty==='escalera'){S.cur={deck:'escalera',id:'esc'+n,roll:null,pick:null,ask:null}}
+else{const c=draw(ty);S.cur={deck:ty,id:c.id,roll:null,pick:null,ask:null};
+ if(c.pick==='costume'){const ot=S.p[1-S.turn];S.cur.pick=COSTUME[ot.g][rnd(COSTUME[ot.g].length)]}
+ if(ty==='prueba'&&S.pending.length){S.cur.notes=S.pending.splice(0)}
+ autoRoll(c)}
+S.phase='card';save();render()}
+
+async function onRoll(){
+if(busy)return;busy=true;const dd=$('#dockDie');
+try{
+ if(S.phase==='rolloff'){
+  const i=S.ro[0]==null?0:1,r=die();await rollAnim(dd,r);S.ro[i]=r;
+  if(S.ro[1]!=null){
+   if(S.ro[0]===S.ro[1]){S.last=`Empate a ${r}. Tirad otra vez.`;S.ro=[null,null]}
+   else{S.turn=S.ro[0]>S.ro[1]?0:1;S.phase='idle';S.last=`${S.p[0].name} ${S.ro[0]} · ${S.p[1].name} ${S.ro[1]}. Empieza ${S.p[S.turn].name}: vuelve a tirar para mover.`}
+  }
+  save();render();
+ }else if(S.phase==='idle'){
+  const r=die();await rollAnim(dd,r);const p=S.p[S.turn],from=p.pos;let tg=from+r;S.last='';if(tg>50){const ex=tg-50;tg=50-ex;S.last=`${p.name} se pasa de la 50 y retrocede ${ex} hasta la ${tg}`;toast(S.last)}p.pos=tg;S.phase='landing';save();render();
+  await walk(S.turn,from,p.pos);land();
+ }
+}finally{busy=false}}
+
+function endTurnState(nx){['prot','mute','noloss'].forEach(k=>{if(S.p[S.turn][k]>0)S.p[S.turn][k]--});S.cur=null;S.turn=nx;S.phase='idle';syncVis();if(!checkFinal()){save();render()}}
+function commit(e,a){a=a==null?S.turn:a;e=expand(e,a);const o=1-a,lines=fx(e,a,o);apply(e,a,o);if(e.moveTo!=null){const t=$('#tok'+a);t.classList.add('slow');setTimeout(()=>t.classList.remove('slow'),1300)}
+S.last=lines.join(' · ');toast(lines.join(' · '));endTurnState(nextOf(e,a,o))}
+function commitWho(w){const c=card(),l=1-w,W=c.who.w,L=c.who.l,lines=core(W,w,l).concat(core(L,l,w));
+apply(W,w,l);apply(L,l,w);lines.push(turnLine(w,S.turn));S.last=lines.join(' · ');toast(lines.join(' · '));endTurnState(w)}
+function gameOver(w,l,reason){S.over={w,l,reason};S.phase='over';S.cur=null;S.paused=null;save();render()}
+
+/* ---------- interfaz: jugadores y dock ---------- */
+function renderPlayers(){
+const act=(S.phase==='rolloff')?(S.ro[0]==null?0:1):S.turn;
+$('#players').innerHTML=S.p.map((p,i)=>`<div class="pc ${i===act&&S.phase!=='over'?'on':''}" style="--tk:var(--${i?'her':'him'})">
+<div class="pname"><i class="dot"><svg aria-hidden="true"><use href="#${i?'her':'him'}"/></svg></i><b>${esc(p.name)}</b><span class="hearts" title="Vidas extra">${'♥'.repeat(p.lives)}${'♡'.repeat(2-p.lives)}</span></div>
+<div class="clo"><span>Prendas</span><span class="ctl"><button type="button" data-clo="${i}" data-d="-1" aria-label="Pierde una prenda">−</button><strong>${p.worn}</strong><button type="button" data-clo="${i}" data-d="1" aria-label="Recupera una prenda">+</button></span></div>
+${p.prot>0?`<span class="bd">Prenda protegida · ${p.prot}</span>`:''}${p.noloss>0?`<span class="bd">Tiempo detenido</span>`:''}${p.mute>0?`<span class="bd">Sin hablar · ${p.mute}</span><button class="bd" data-talk="${i}" type="button">Ha hablado</button>`:''}</div>`).join('')}
+function renderDock(){
+const ph=S.phase;$('#dock').hidden=false;
+let st='',sub=S.last||'',dis=true,lab='Lanzar',kick='Turno de',who=S.turn;
+if(ph==='rolloff'){const i=S.ro[0]==null?0:1;who=i;kick='Tira el dado';st=esc(S.p[i].name);sub=S.last||(i?`${S.p[0].name} ha sacado ${S.ro[0]}`:'Quien saque más empieza');dis=false}
+else if(ph==='idle'){kick='Le toca tirar a';st=esc(S.p[S.turn].name);dis=false}
+else if(ph==='landing'){kick='Avanza';st=esc(S.p[S.turn].name)}
+else if(ph==='card'){kick='Reto en curso para';st=esc(S.p[S.turn].name);sub=''}
+else if(ph==='over'){kick='';st='Partida terminada';sub=''}
+const g=S.p[who]?S.p[who].g:'m';$('#dock').style.setProperty('--tk',g==='f'?'var(--her)':'var(--him)');$('#dUse').setAttribute('href',g==='f'?'#her':'#him');
+$('#dKick').textContent=kick;$('#dKick').hidden=!kick;$('#dTurn').querySelector('.dav').style.visibility=ph==='over'?'hidden':'visible';
+$('#dStatus').innerHTML=st;$('#dSub').textContent=sub.replace(/&amp;/g,'&');$('#rollBtn').disabled=dis||!!S.paused;$('#rollBtn').textContent=lab}
+
+/* ---------- interfaz: carta ---------- */
+function actionsHTML(c){const cur=S.cur,a=S.turn,o=1-a;
+if(cur.ask){const k=cur.ask;return `<div class="ask"><p style="margin:0;text-align:center">${esc(k.label)}</p><div class="stepper"><button type="button" data-act="ask-" aria-label="Menos">−</button><strong id="askN">${k.n}</strong><button type="button" data-act="ask+" aria-label="Más">+</button></div><button class="btn" data-act="askOk" type="button">Aplicar y pasar el turno</button></div>`}
+if(c.dice&&cur.roll==null)return '';
+const hint=e=>`<small>${fx(e,a,o).join(' · ')}</small>`;
+if(c.dice==='scene'){if(!cur.re)return `<button class="btn" data-act="reOpen" type="button">Hecho · actualizar prendas<small>${fx({turn:'pass'},a,o).join(' · ')}</small></button>`;return rePanel(cur)}
+if(c.opts)return c.opts.map((x,i)=>`<button class="btn ${i?'ghost':''}" data-act="opt" data-i="${i}" type="button">${esc(typeof x.l==='function'?x.l(S.p[a],S.p[o]):x.l)}${x.e?hint(x.e):''}</button>`).join('');
+if(c.win)return `<button class="btn" data-act="ok" type="button">${esc(c.lab[0])}${hint(c.win.ok)}</button><button class="btn ghost" data-act="ko" type="button">${esc(c.lab[1])}${hint(c.win.ko)}</button>`;
+if(c.who)return [0,1].map(i=>`<button class="btn ${i===S.turn?'':'ghost'}" data-act="who" data-i="${i}" type="button">Gana ${esc(S.p[i].name)}<small>${esc(S.p[i].name)} recupera el turno${i===S.turn?' y vuelve a tirar':''}</small></button>`).join('')+(c.cum?`<button class="link" data-act="cum" type="button">Alguien se ha corrido…</button>`:'');
+if(c.final)return [0,1].map(i=>`<button class="btn ${i?'ghost':''}" data-act="fin" data-i="${i}" type="button">Ha acabado antes ${esc(S.p[i].name)}</button>`).join('')+`<button class="btn gold" data-act="fin" data-i="-1" type="button">Nadie ha acabado</button>`;
+const e=typeof c.done==='function'?c.done(cur.roll):c.done;
+return `<button class="btn" data-act="done" type="button">${esc(c.btn||'Hecho')}${hint(e)}</button>`}
+
+function buildCard(c){const me=S.p[S.turn],ot=S.p[1-S.turn],ty=S.cur.deck;
+$('#cardSheet').style.setProperty('--c',`var(--${ty==='final'?'final':ty})`);
+$('#cKick').innerHTML=`<span class="tag">${LABEL[ty]}</span>Para <b>${esc(me.name)}</b> · con ${esc(ot.name)}`;
+$('#cText').innerHTML=T(c.t);
+$('#cNotes').innerHTML=(S.cur.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('');
+$('#cPick').innerHTML=S.cur.pick?`<div class="pickbox"><small>Personaje</small><b>${esc(S.cur.pick)}</b></div>`:'';
+stopTimer();timerFx('');
+if(c.tm){tTotal=c.tm;tLeft=c.tm;$('#cTimer').hidden=false;drawTimer();$('#tStart').textContent='Iniciar'}else{$('#cTimer').hidden=true}
+$('#cardPanel').scrollTop=0}
+
+function diceHTML(c){const cur=S.cur;if(!c.dice||c.dice==='scene'||c.dice==='pos')return '';const r=cur.roll;
+let res='';
+if(r!=null){
+ if(c.dice==='fx')res=`<div class="res"><b>Ha salido ${r}</b>${c.fxT(r)}</div>`;
+ else if(c.dice==='look'){const g=S.p[S.turn].g;res=`<div class="res"><b>${esc(LOOK[g][r-1])}</b>Ha salido ${r}</div>`}
+ else if(c.dice==='scene')res=`<div class="res"><b>Escena ${r}</b>Ha salido ${r}</div>`;
+ else if(c.dice==='pos'){let extra='';if(c.done&&typeof c.done==='function')extra=` · recupera el turno ${r<=3?esc(S.p[0].name):esc(S.p[1].name)}`;res=`<div class="res"><b>Postura ${r}</b>Imagen ${c.img}${extra}</div>`}
+}else res=`<div class="res">${c.dice==='pos'?'Tira para saber la postura':c.dice==='scene'?'Tira para saber la escena':c.dice==='look'?'Tira para saber tu look':'Lanza el dado'}</div>`;
+return `<div class="dicearea"><div class="die lg ${r==null?'q':''}" id="cardDie">${r==null?'?':''}</div>${res}</div>${r==null?'<button class="btn gold" data-act="roll" type="button" style="width:100%;margin-bottom:14px">Lanzar dado</button>':''}`}
+
+const dbx=p=>'https://www.dropbox.com/scl/fi/'+p+'&raw=1';
+function vlink(u,l,attr){return `<a class="btn gold block" href="${esc(u)}" target="_blank" rel="noopener" ${attr||''} style="margin:0 0 14px;text-decoration:none">▶ ${esc(l)}</a>`}
+function mediaHTML(c){const r=S.cur.roll;let o='';
+if(c.vid)o+=c.vid.map(v=>vlink(dbx(v.u),v.l)).join('');
+if(c.look)o+=vlink(dbx(c.look[S.p[S.turn].g]),'Ver el personaje');
+if(r!=null&&c.dice==='scene'){o+=`<div class="pickbox"><small>Escena al azar</small><b>${esc(vtitle(r))}</b></div>`+vlink(videoUrl(r),'Ver primero el vídeo completo','data-act="viewed"')+`<label class="fine" style="display:flex;gap:8px;align-items:center;margin:-4px 0 12px"><input type="checkbox" id="autoVid" checked> Volver a abrir el vídeo al pulsar Iniciar</label>`+infoHTML(r)}
+if(c.file)o+=`<div class="posimg"><video src="${c.file}" controls playsinline preload="metadata" style="width:100%;max-height:52vh;border-radius:12px;background:#000"></video></div>`;
+if(c.im)o+=`<div class="posimg dib${c.im.length>1?' two':''}">`+c.im.map((n,k)=>(k?'<span class="arr">→</span>':'')+`<img src="img/pos_${n}.jpg" alt="Postura">`).join('')+'</div>';
+if(r!=null&&c.dice==='pos')o+=`<div class="posimg"><img src="${imgSrc(c.img,r)}" alt="Postura al azar"></div>`;
+return o}
+function rePanel(cur){return `<div class="ask"><p style="margin:0">¿Qué ropa lleva cada uno ahora?</p>`+[0,1].map(i=>{const k=cur.re[i];return `<div class="pickbox" style="margin:0"><b style="font-size:18px">${esc(S.p[i].name)}</b><div class="row2" style="margin-top:8px"><button class="btn sm ${k.ch?'':'ghost'}" data-act="reTog" data-i="${i}" type="button">${k.ch?'Cambia de ropa':'Mantiene su ropa'}</button>${k.ch?`<div class="stepper" style="gap:8px;justify-content:center"><button type="button" data-act="re-" data-i="${i}" aria-label="Menos">−</button><strong>${k.n}</strong><button type="button" data-act="re+" data-i="${i}" aria-label="Más">+</button></div>`:'<span style="color:var(--muted);font-size:13px;align-self:center;text-align:center">Sigue igual</span>'}</div></div>`}).join('')+`<button class="btn" data-act="reOk" type="button">Aplicar y pasar el turno</button></div>`}
+
+function adjHTML(){const c=card();if(!c||S.phase!=='card')return '';const t=typeof c.t==='string'?c.t:'';if(!(c.look||/Ajusta las prendas/.test(t)))return '';
+return `<div class="adj"><small>Ajusta las prendas</small>${S.p.map((p,i)=>c.look&&i!==S.turn?'':`<div class="clo"><span>${esc(p.name)}</span><span class="ctl"><button type="button" data-clo="${i}" data-d="-1" aria-label="Pierde una prenda">−</button><strong>${p.worn}</strong><button type="button" data-clo="${i}" data-d="1" aria-label="Recupera una prenda">+</button></span></div>`).join('')}</div>`}
+function renderAdj(){const e=$('#cAdj');if(e)e.innerHTML=adjHTML()}
+function adjClo(i,d){const p=S.p[i];if(d<0&&p.worn>0){p.worn--;p.pile++}else if(d>0){const o=S.p[1-i];if(p.pile>0)p.pile--;else if(o.pile>0)o.pile--;p.worn++}save();renderPlayers();renderAdj()}
+function renderCard(){const c=card();if(!c)return;autoRoll(c);const key=S.cur.deck+':'+S.cur.id+':'+S.turn;
+if(key!==shownKey){shownKey=key;buildCard(c)}
+$('#tStart').disabled=!!(c.dice==='scene'&&!S.cur.viewed);
+$('#cDice').innerHTML=diceHTML(c);const cd=$('#cardDie');if(cd&&S.cur.roll!=null)setFace(cd,S.cur.roll);
+$('#cMedia').innerHTML=mediaHTML(c);renderAdj();{const mm=$('#cMedia'),tt=$('#cText');if(c.im)tt.parentNode.insertBefore(mm,tt);else $('#cDice').parentNode.insertBefore(mm,$('#cDice'))}$('#cActions').innerHTML=actionsHTML(c);
+const me=S.p[S.turn];
+$('#cRefuse').innerHTML=S.cur.deck==='final'?'':(S.cur.refuse?`<p style="margin:14px 0 8px;font-size:14px">${me.lives>0?`Pasas y gastas una vida extra (te quedan ${me.lives-1}). El turno pasa a ${esc(S.p[1-S.turn].name)}.`:`Ya no te quedan vidas extra. Si pasas, pierdes la partida.`}</p><div class="row2"><button class="btn sm ghost" data-act="refuseNo" type="button">Mejor lo hago</button><button class="btn sm" data-act="refuseYes" type="button">${me.lives>0?'Pasar':'Perder la partida'}</button></div>`:`<button class="link" data-act="refuse" type="button">No quiero o no puedo hacerlo · vidas ${'♥'.repeat(me.lives)}${'♡'.repeat(2-me.lives)}</button>`)}
+
+/* temporizador: aviso de luz, sonido y vibración en los últimos 5 segundos */
+let SND=true;try{SND=localStorage.getItem('casilla50.snd')!=='0'}catch(e){}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function drawTimer(){$('#tVal').textContent=fmt(tLeft)}
+function timerFx(st){const t=$('#cTimer');t.classList.toggle('warn',st==='warn');t.classList.toggle('end',st==='end');$('#cardSheet').classList.toggle('alert',st==='warn'||st==='end')}
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
+function ctx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.resume)AC.resume()}catch(e){}return AC}
+function tone(f,d,v,at){if(!SND||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+(at||0);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function tick(n){tone(n===1?1040:880,.12,.25);buzz(60)}
+function finalBeep(){[0,.35,.7].forEach(t=>tone(660,.28,.3,t));tone(990,.6,.3,1.05);buzz([250,100,250,100,500])}
+function toggleTimer(){ctx();
+if(tmr){stopTimer();$('#tStart').textContent='Seguir';return}
+const c0=card(),fresh=tLeft===tTotal;
+if(tLeft<=0){tLeft=tTotal;timerFx('')}drawTimer();$('#tStart').textContent='Pausa';
+if(fresh&&c0&&c0.dice==='scene'&&S.cur.roll!=null){const ck=$('#autoVid');if(!ck||ck.checked){try{window.open(videoUrl(S.cur.roll),'_blank','noopener')}catch(e){}}}
+const tEnd=Date.now()+tLeft*1000;
+tmr=setInterval(()=>{const n=Math.max(0,Math.ceil((tEnd-Date.now())/1000));if(n===tLeft)return;tLeft=n;drawTimer();
+ if(tLeft>0&&tLeft<=5&&tTotal>5){timerFx('warn');tick(tLeft)}
+ if(tLeft<=0){stopTimer();$('#tStart').textContent='Iniciar';timerFx('end');finalBeep()}},250)}
+
+/* ---------- interfaz: hojas ---------- */
+function setSheet(id,open){$(id).classList.toggle('open',!!open)}
+function renderSheets(){
+const ph=S.phase;
+setSheet('#cardSheet',ph==='card'&&!!card());
+if(ph==='card'&&card())renderCard();else{shownKey=null;stopTimer()}
+setSheet('#pauseSheet',!!S.paused&&ph!=='over');
+if(S.paused){$('#pauseTitle').textContent=S.paused.who!=null?`Pausa: ${S.p[S.paused.who].name} se recupera`:'Partida en pausa';$('#pauseMsg').textContent='Nadie se pone ni se quita ropa durante la pausa. Se sigue en el mismo punto.'}
+setSheet('#overSheet',ph==='over');
+if(ph==='over'&&S.over){const o=S.over,W=S.p[o.w].name,L=S.p[o.l].name;
+ $('#overTitle').textContent=`Gana ${W}`;
+ let b='';
+ if(o.reason==='llegada')b=`${W} ha llegado primero a la casilla 50. `;
+ else if(o.reason==='final')b=`${L} ha acabado antes en la casilla final. Debe practicar sexo oral a ${W} hasta que también termine. `;
+ else if(o.reason==='orgasmo')b=`${L} se ha corrido primero. Además de pagar el premio, debe dar placer a ${W} (oral o manualmente) hasta que también se corra. `;
+ else if(o.reason==='negativa')b=`${L} se ha negado por tercera vez. `;
+ b+=`Premio: ${S.prize}. ${L} se lo debe a ${W}.`;
+ $('#overBody').textContent=b}
+document.body.style.overflow=document.querySelector('.sheet.open')?'hidden':''}
+
+function render(){
+const setup=S.phase==='setup';$('#setup').hidden=!setup;$('#game').hidden=setup;$('#dock').hidden=setup;
+if(setup){document.body.style.overflow='';return}
+renderPlayers();renderDock();renderSheets();placeAll()}
+
+/* ---------- avisos ---------- */
+let toastT=null;
+function toast(msg){const t=$('#toast');t.innerHTML=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3800)}
+
+/* ---------- eventos de carta ---------- */
+$('#cardSheet').addEventListener('click',async ev=>{
+const b=ev.target.closest('[data-act]');if(!b||!S.cur)return;const act=b.dataset.act,c=card(),cur=S.cur;if(!c)return;
+if(act==='viewed'){cur.viewed=true;save();$('#tStart').disabled=false;return}
+if(act==='reOpen'){const v=VINFO[vnum(cur.roll)];cur.re=S.p.map(p=>{const x=v?v[p.g]:undefined;return x?{ch:true,n:x.n}:{ch:false,n:p.worn}});save();renderCard();return}
+if(act==='reTog'){const k=cur.re[+b.dataset.i];k.ch=!k.ch;renderCard();return}
+if(act==='re+'){const k=cur.re[+b.dataset.i];k.n=Math.min(15,k.n+1);renderCard();return}
+if(act==='re-'){const k=cur.re[+b.dataset.i];k.n=Math.max(0,k.n-1);renderCard();return}
+if(act==='reOk'){S.p.forEach((p,i)=>{const k=cur.re[i];if(k.ch){p.pile+=p.worn;p.worn=k.n}});commit({turn:'pass'});return}
+if(act==='roll'){if(busy)return;busy=true;const cd=$('#cardDie');cd.classList.remove('q');b.disabled=true;const r=die();
+ try{await rollAnim(cd,r)}finally{busy=false}cur.roll=r;save();renderCard();return}
+if(act==='done'){const e=typeof c.done==='function'?c.done(cur.roll):c.done;
+ if(c.ladder){commit(e);return}commit(e);return}
+if(act==='opt'){if(c.opts[+b.dataset.i].cum){askCum();return}const e=c.opts[+b.dataset.i].e;if(e.askLose){cur.ask={n:1,max:e.askLose.max,label:e.askLose.label,e};save();renderCard();return}commit(e);return}
+if(act==='ok'){commit(c.win.ok);return}
+if(act==='ko'){const e=c.win.ko;if(e.askLose){cur.ask={n:0,max:e.askLose.max,label:e.askLose.label,e};save();renderCard();return}commit(e);return}
+if(act==='ask+'){cur.ask.n=Math.min(cur.ask.max,cur.ask.n+1);$('#askN').textContent=cur.ask.n;return}
+if(act==='ask-'){cur.ask.n=Math.max(0,cur.ask.n-1);$('#askN').textContent=cur.ask.n;return}
+if(act==='askOk'){const k=cur.ask,e=Object.assign({},k.e,{[k.e.askLose.who==='o'?'oLose':'lose']:k.n});delete e.askLose;commit(e);return}
+if(act==='who'){commitWho(+b.dataset.i);return}
+if(act==='fin'){const i=+b.dataset.i;
+ if(i>=0)gameOver(1-i,i,'final');else gameOver(S.arrived,1-S.arrived,'llegada');return}
+if(act==='cum'){askCum();return}
+if(act==='refuse'){cur.refuse=true;renderCard();return}
+if(act==='refuseNo'){cur.refuse=false;renderCard();return}
+if(act==='refuseYes'){const me=S.p[S.turn];
+ if(me.lives>0){me.lives--;const o=1-S.turn;S.last=`${me.name} pasa (le quedan ${me.lives} vidas). Turno de ${S.p[o].name}.`;toast(S.last);endTurnState(o)}
+ else gameOver(1-S.turn,S.turn,'negativa');return}
+});
+$('#tStart').addEventListener('click',toggleTimer);
+$('#tReset').addEventListener('click',()=>{stopTimer();tLeft=tTotal;drawTimer();timerFx('');$('#tStart').textContent='Iniciar'});
+$('#tSnd').addEventListener('click',()=>{SND=!SND;try{localStorage.setItem('casilla50.snd',SND?'1':'0')}catch(e){}$('#tSnd').setAttribute('aria-pressed',String(SND));if(SND){ctx();tone(880,.12,.25)}});
+
+/* ---------- menú y otras hojas ---------- */
+function askCum(){
+const body=$('#menuBody');body.innerHTML=`<h3>¿Quién se ha corrido?</h3><p style="margin:0;color:var(--muted);font-size:14px">${S.mode===1?'Pierde la partida quien se corra primero.':'Se pausa la partida hasta que se recupere.'}</p>
+<button class="btn" data-m="cum0" type="button">${esc(S.p[0].name)}</button><button class="btn" data-m="cum1" type="button">${esc(S.p[1].name)}</button><button class="btn ghost" data-m="back" type="button">Cancelar</button>`;setSheet('#menuSheet',true)}
+function menuHome(){$('#menuBody').innerHTML=`<h3>Menú</h3>
+<button class="btn ghost" data-m="rules" type="button">Reglas y casillas</button><button class="btn ghost" data-m="vids" type="button">Revisar vídeos</button><button class="btn ghost" data-m="pin" type="button">Código de acceso</button><button class="btn ghost" data-m="pause" type="button">Pausar la partida</button>
+<button class="btn ghost" data-m="cum" type="button">Alguien se ha corrido</button><button class="btn ghost" data-m="new" type="button">Nueva partida</button><button class="btn" data-m="close" type="button">Seguir jugando</button>`}
+$('#menuBtn').addEventListener('click',()=>{menuHome();setSheet('#menuSheet',true);document.body.style.overflow='hidden'});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+if(m==='close'||m==='back'){setSheet('#menuSheet',false);menuHome();renderSheetsLock()}
+else if(m==='rules'){setSheet('#rulesSheet',true)}
+else if(m==='closeRules'){setSheet('#rulesSheet',false);renderSheetsLock()}
+else if(m==='pause'){setSheet('#menuSheet',false);S.paused={who:null};save();render()}
+else if(m==='menu'){menuHome()}
+else if(m==='pin'){if(!getPin()){setSheet('#menuSheet',false);setPinFlow()}else{$('#menuBody').innerHTML=`<h3>Código de acceso</h3><p style="margin:0;color:var(--muted);font-size:14px">La app se bloquea al abrirla y tras unos minutos en segundo plano. También con el botón 🔒.</p><button class="btn" data-m="pinLock" type="button">Bloquear ahora</button><button class="btn ghost" data-m="pinChange" type="button">Cambiar código</button><button class="btn ghost" data-m="pinOff" type="button">Quitar código</button><button class="btn ghost" data-m="menu" type="button">Volver</button>`}}
+else if(m==='pinLock'){setSheet('#menuSheet',false);menuHome();lockNow()}
+else if(m==='pinChange'){setSheet('#menuSheet',false);verifyThen(setPinFlow)}
+else if(m==='pinOff'){setSheet('#menuSheet',false);verifyThen(()=>{try{localStorage.removeItem('casilla50.pin')}catch(e){}updLockBtn();toast('Código quitado')})}
+else if(m==='vids'){$('#menuBody').innerHTML=`<h3>Revisar vídeos</h3><p style="margin:0;color:var(--muted);font-size:14px">Número = el del archivo Juego_NNN. Toca uno para abrirlo. «=» significa que conserva su ropa. Faltan a propósito el 043 y el 049.</p><div style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px">`+VIDEOS.map((u,i)=>{const n=i+1,v=VINFO[vnum(n)],tag=v?`<small style="color:var(--muted)"> · ella ${v.f?v.f.n:'='} · él ${v.m?v.m.n:'='}</small>`:'';return `<a class="btn ghost sm" style="justify-content:space-between;text-decoration:none" href="${esc(videoUrl(n))}" target="_blank" rel="noopener"><span>${String(vnum(n)).padStart(3,'0')} · ${esc(VINFO[vnum(n)]&&VINFO[vnum(n)].t||'sin título')}${tag}</span><span>▶</span></a>`}).join('')+`</div><button class="btn" data-m="menu" type="button">Volver</button>`}
+else if(m==='cum'){askCum()}
+else if(m==='cum0'||m==='cum1'){const i=+m.slice(3);setSheet('#menuSheet',false);
+ if(S.mode===1)gameOver(1-i,i,'orgasmo');else{S.paused={who:i};save();render()}}
+else if(m==='new'){$('#menuBody').innerHTML=`<h3>¿Nueva partida?</h3><p style="margin:0;color:var(--muted)">Se borrará la partida guardada.</p><button class="btn" data-m="newYes" type="button">Sí, empezar de nuevo</button><button class="btn ghost" data-m="back" type="button">Cancelar</button>`}
+else if(m==='newYes'){setSheet('#menuSheet',false);resetAll()}});
+function renderSheetsLock(){document.body.style.overflow=document.querySelector('.sheet.open')?'hidden':''}
+$('#menuSheet').addEventListener('click',e=>{if(e.target.id==='menuSheet'){setSheet('#menuSheet',false);menuHome();renderSheetsLock()}});
+$('#rulesSheet').addEventListener('click',e=>{if(e.target.id==='rulesSheet'){setSheet('#rulesSheet',false);renderSheetsLock()}});
+$('#resumeBtn').addEventListener('click',()=>{S.paused=null;save();render()});
+function resetAll(){try{localStorage.removeItem(KEY)}catch(e){}S={v:1,phase:'setup'};vis[0]=0;vis[1]=0;shownKey=null;stopTimer();document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));document.body.style.overflow='';render();window.scrollTo(0,0)}
+$('#againBtn').addEventListener('click',resetAll);
+
+/* ---------- jugadores, dado y configuración ---------- */
+$('#players').addEventListener('click',ev=>{const t=ev.target.closest('[data-talk]');if(t){const p=S.p[+t.dataset.talk];loseN(p,1);save();renderPlayers();toast(esc(p.name)+' ha hablado y pierde una prenda');return}const b=ev.target.closest('[data-clo]');if(!b)return;adjClo(+b.dataset.clo,+b.dataset.d)});
+$('#cAdj').addEventListener('click',ev=>{const b=ev.target.closest('[data-clo]');if(b)adjClo(+b.dataset.clo,+b.dataset.d)});
+$('#rollBtn').addEventListener('click',onRoll);
+$('#prizeChips').innerHTML=PRIZES.map((p,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-prize="${esc(p)}">${esc(p)}</button>`).join('');
+$('#prizeChips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;$('#prize').value=b.dataset.prize;
+document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+$('#prize').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.prize===$('#prize').value))});
+$('#cloMinus').addEventListener('click',()=>{const n=$('#cloN');n.textContent=Math.max(2,+n.textContent-1)});
+$('#cloPlus').addEventListener('click',()=>{const n=$('#cloN');n.textContent=Math.min(12,+n.textContent+1)});
+$('#startBtn').addEventListener('click',startGame);
+
+/* ---------- tablero ---------- */
+(function buildBoard(){const b=$('#board'),frag=document.createDocumentFragment();
+for(let n=1;n<=50;n++){const idx=n-1,row=Math.floor(idx/5),pos=idx%5,col=row%2===0?pos:4-pos,ty=TYPE[n];
+ const d=document.createElement('div');d.id='c'+n;d.className='cell '+ty;d.style.gridRow=row+2;d.style.gridColumn=col+1;
+ d.style.setProperty('--c',ty==='prueba'?'var(--prueba)':ty==='suerte'?'var(--suerte)':ty==='cine'?'var(--cine)':ty==='postura'?'var(--postura)':ty==='escalera'?'var(--escalera)':'var(--final)');
+ const lf=LIFT[n];const pic=lf?liftPic(lf.c===DOWN,lf.c):(PIC[ty]||'');
+ d.innerHTML=`<span class="num">${ty==='final'?'★':n}</span>`+pic+(lf?`<span class="lift" style="--lc:${lf.c}">${lf.l}</span>`:'');if(lf&&!lf.entry){d.classList.add('lx');d.style.setProperty('--lc',lf.c)}d.setAttribute('aria-label','Casilla '+n+', '+LABEL[ty]);frag.appendChild(d)}
+b.insertBefore(frag,$('#tok0'))})();
+window.addEventListener('resize',placeAll);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeAll);
+
+
+/* ---------- código de acceso (pantalla de privacidad) ---------- */
+const LOCK_MS=120000;
+async function hashPin(p){try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('casilla50:'+p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'casilla50:'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return 'x'+h}}
+const getPin=()=>{try{return localStorage.getItem('casilla50.pin')}catch(e){return null}};
+let lkBuf='',lkOpts=null,lkFails=0,lkBlock=0;
+function lkDots(){$('#lkD').innerHTML=[0,1,2,3].map(i=>`<i class="${i<lkBuf.length?'on':''}"></i>`).join('')}
+function lkOpen(o){lkOpts=o;lkBuf='';$('#lkT').textContent=o.title||'Casilla 50';$('#lkS').textContent=o.sub||'';$('#lkX').hidden=!o.cancel;$('#lkF').hidden=!o.forgot;$('#lkH').hidden=true;lkDots();$('#lock').hidden=false;document.body.style.overflow='hidden'}
+function lkClose(){$('#lock').hidden=true;lkOpts=null;renderSheetsLock()}
+function lkWrong(msg){const bx=$('.lockbox');bx.classList.remove('shake');void bx.offsetWidth;bx.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}$('#lkS').textContent=msg||''}
+function updLockBtn(){$('#lockBtn').hidden=!getPin()}
+function lockNow(){if(!getPin())return;if(!$('#lock').hidden&&lkOpts&&lkOpts.main)return;
+ lkOpen({main:1,title:'Casilla 50',sub:'Introduce tu código',forgot:true,on:async v=>{
+  if(Date.now()<lkBlock){lkWrong('Espera unos segundos…');return}
+  if(await hashPin(v)===getPin()){lkFails=0;lkClose()}
+  else{lkFails++;if(lkFails>=5){lkBlock=Date.now()+30000;lkFails=0;lkWrong('Demasiados intentos: espera 30 s')}else lkWrong('Código incorrecto')}}})}
+function verifyThen(next){lkOpen({title:'Código actual',sub:'Introdúcelo para continuar',cancel:true,on:async v=>{if(await hashPin(v)===getPin()){lkClose();next()}else lkWrong('Código incorrecto')}})}
+function setPinFlow(){let first=null;const step=(msg)=>{lkOpen({title:first?'Repite el código':'Elige un código',sub:msg||(first?'Los mismos 4 dígitos':'4 cifras'),cancel:true,on:async v=>{
+  if(!first){first=v;step()}
+  else if(v===first){try{localStorage.setItem('casilla50.pin',await hashPin(v))}catch(e){}lkClose();updLockBtn();toast('Código guardado')}
+  else{first=null;step('No coinciden. Prueba de nuevo')}}})};step()}
+$('#lkP').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!lkOpts)return;const k=b.dataset.k;
+ if(k==='del')lkBuf=lkBuf.slice(0,-1);else if(lkBuf.length<4)lkBuf+=k;lkDots();
+ if(lkBuf.length===4){const v=lkBuf;lkBuf='';await lkOpts.on(v);lkDots()}});
+$('#lkX').addEventListener('click',()=>{lkClose()});
+$('#lkF').addEventListener('click',()=>{$('#lkH').hidden=false});
+$('#lockBtn').addEventListener('click',lockNow);
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(getPin()&&hiddenAt&&Date.now()-hiddenAt>LOCK_MS)lockNow()});
+updLockBtn();if(getPin())lockNow();
+
+/* ---------- arranque ---------- */
+setFace($('#dockDie'),0);$('#tSnd').setAttribute('aria-pressed',String(SND));
+if(S.phase!=='setup'){S.pending=S.pending||[];S.decks=S.decks||{};vis[0]=S.p[0].pos;vis[1]=S.p[1].pos;if(S.phase==='card'&&!card()){S.cur=null;S.phase='idle'}}
+render();
+if(S.phase!=='setup'){setTimeout(()=>{placeAll();toast('Partida recuperada');if(S.phase==='landing')land()},350)}
+})();
+</script>
+</body>
+</html>
